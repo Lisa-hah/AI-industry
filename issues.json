@@ -1,16 +1,9 @@
 [
   {
-    "issue": 2,
+    "issue": 1,
     "date": "2026-12-14",
-    "label": "第 2 期",
+    "label": "第 1 期",
     "file": "AI_Industry_Weekly_2026-12-14.html",
     "audio": "./audio/AI_Industry_Weekly_2026-12-14.mp3"
-  },
-  {
-    "issue": 1,
-    "date": "2026-12-07",
-    "label": "第 1 期",
-    "file": "AI_Industry_Weekly_2026-12-07.html",
-    "audio": "./audio/AI_Industry_Weekly_2026-12-07.mp3"
   }
 ]
