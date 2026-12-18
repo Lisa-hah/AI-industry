@@ -1,0 +1,65 @@
+name: Update issues.json
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'AI_Industry_Weekly_*.html'
+      - 'audio/AI_Industry_Weekly_*.mp3'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate issues.json from weekly HTML files
+        run: |
+          python3 - <<'EOF'
+          import glob, json, os, re
+
+          files = glob.glob("AI_Industry_Weekly_*.html")
+          pattern = re.compile(r"^AI_Industry_Weekly_(\d{4}-\d{2}-\d{2})\.html$")
+          dated = []
+          for f in files:
+              m = pattern.match(f)
+              if m:
+                  dated.append((m.group(1), f))
+
+          # Sort oldest -> newest to assign sequential issue numbers, then reverse for display
+          dated.sort(key=lambda x: x[0])
+          entries = []
+          for idx, (date_str, fname) in enumerate(dated, start=1):
+              entries.append({
+                  "issue": idx,
+                  "date": date_str,
+                  "label": f"第 {idx} 期",
+                  "file": fname,
+                  "audio": f"./audio/AI_Industry_Weekly_{date_str}.mp3",
+              })
+          entries.reverse()
+
+          with open("issues.json", "w", encoding="utf-8") as fp:
+              json.dump(entries, fp, ensure_ascii=False, indent=2)
+              fp.write("\n")
+
+          print(f"Updated issues.json with {len(entries)} issue(s).")
+          EOF
+
+      - name: Commit and push if issues.json changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet issues.json; then
+            git add issues.json
+            git commit -m "chore: auto-update issues.json [skip ci]"
+            git push
+          else
+            echo "No changes to issues.json"
+          fi

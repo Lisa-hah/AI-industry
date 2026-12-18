@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球AI产业发展与商业化追踪周报</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F3F6FA;
+      color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
+      font-size: 15px;
+    }
+    .box {
+      padding: 24px 28px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      text-align: center;
+    }
+    a { color: #1D4ED8; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+  </style>
+  <script>
+    (function () {
+      var fallback = './AI_Industry_Weekly_2026-12-14.html';
+      fetch('./issues.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (list) {
+          if (Array.isArray(list) && list.length && list[0].file) {
+            window.location.replace('./' + list[0].file);
+          } else {
+            window.location.replace(fallback);
+          }
+        })
+        .catch(function () {
+          window.location.replace(fallback);
+        });
+    })();
+  </script>
+</head>
+<body>
+  <div class="box">
+    <p>正在跳转到最新一期《全球AI产业发展与商业化追踪周报》…</p>
+    <p><a href="./AI_Industry_Weekly_2026-12-14.html">若未自动跳转，请点击此处查看最新一期</a></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球AI产业发展与商业化追踪周报｜第 2 期（2026-12-14）</title>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --band: #F3F6FA;
+      --band-alt: #F8FAFC;
+      --ink: #0F172A;
+      --ink-secondary: #334155;
+      --ink-muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --accent: #1D4ED8;
+      --accent-deep: #1E3A8A;
+      --accent-soft: #EFF6FF;
+      --emerald: #047857;
+      --emerald-deep: #065F46;
+      --emerald-soft: #ECFDF5;
+      --crimson: #B91C1C;
+      --crimson-deep: #991B1B;
+      --crimson-soft: #FEF2F2;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --font-sans: 'Plus Jakarta Sans', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+      color: var(--accent-deep);
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== Top Issue Switcher Bar (.issue-nav) ===== */
+    .issue-nav {
+      background: var(--band);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .issue-nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .issue-nav-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .issue-nav-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .issue-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .issue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .issue-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .issue-pill.active {
+      background: var(--accent-deep);
+      border-color: var(--accent-deep);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .issue-pill .pill-date {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      opacity: 0.9;
+    }
+    .issue-pager {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+    .issue-pager a {
+      color: var(--accent-deep);
+      font-weight: 500;
+    }
+    .issue-pager .disabled {
+      color: var(--ink-muted);
+      cursor: default;
+    }
+    .issue-pager-sep {
+      color: var(--border-strong);
+    }
+
+    /* ===== Top Audio Broadcast Bar (.audio-bar) ===== */
+    .audio-bar-wrap {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .audio-bar {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 16px 24px;
+    }
+    .audio-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .audio-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .audio-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent-deep);
+      background: var(--accent-soft);
+      border: 1px solid #BFDBFE;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+    .audio-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .audio-meta {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .audio-speed-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .audio-speed-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .speed-btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      background: var(--bg);
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+    .speed-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .speed-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .audio-player-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .audio-player-row audio {
+      flex: 1 1 360px;
+      height: 38px;
+      min-width: 240px;
+    }
+    .audio-file-hint {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .audio-script {
+      margin-top: 12px;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+    .audio-script summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-deep);
+      user-select: none;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .audio-script summary::-webkit-details-marker { display: none; }
+    .audio-script summary::before {
+      content: "▸";
+      display: inline-block;
+      transition: transform 0.15s;
+      font-size: 12px;
+    }
+    .audio-script[open] summary::before {
+      transform: rotate(90deg);
+    }
+    .audio-script-body {
+      margin-top: 12px;
+      padding: 16px 20px;
+      background: var(--band-alt);
+      border-left: 3px solid var(--accent-deep);
+      font-size: 14px;
+      line-height: 1.85;
+      color: var(--ink-secondary);
+    }
+    .audio-script-body h4 {
+      margin: 16px 0 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .audio-script-body h4:first-child { margin-top: 0; }
+    .audio-script-body p {
+      margin: 0 0 10px;
+    }
+    .audio-script-body p:last-child { margin-bottom: 0; }
+
+    /* ===== Masthead ===== */
+    .masthead {
+      padding: 36px 0 28px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .masthead-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .masthead h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .masthead-sub {
+      margin: 0 0 20px;
+      font-size: 15.5px;
+      color: var(--ink-secondary);
+      max-width: 860px;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .meta-strip strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .mono { font-family: var(--font-mono); }
+
+    /* ===== Sticky Section Nav ===== */
+    .sec-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      overflow-x: auto;
+      gap: 2px;
+      scrollbar-width: none;
+    }
+    .sec-nav-inner::-webkit-scrollbar { display: none; }
+    .sec-nav a {
+      flex: 0 0 auto;
+      padding: 11px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+    }
+    .sec-nav a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ===== KPI Strip ===== */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: var(--band-alt);
+    }
+    .kpi-item {
+      padding: 18px 20px;
+      border-right: 1px solid var(--border);
+    }
+    .kpi-item:last-child { border-right: none; }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .kpi-delta {
+      font-size: 12px;
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .up { color: var(--emerald); }
+    .down { color: var(--crimson); }
+    .neutral { color: var(--ink-muted); }
+
+    /* ===== Sections ===== */
+    section.module {
+      padding: 38px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .module-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--ink);
+    }
+    .module-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .module-header h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .module-en {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-left: auto;
+    }
+
+    h3 {
+      margin: 24px 0 10px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    p { margin: 0 0 12px; color: var(--ink-secondary); }
+    ul, ol { margin: 0 0 14px; padding-left: 20px; color: var(--ink-secondary); }
+    li { margin-bottom: 6px; }
+    li strong { color: var(--ink); }
+
+    /* ===== Editorial Lists & Callouts ===== */
+    .insight-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .insight-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .insight-item:last-child { border-bottom: none; }
+    .insight-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+    .tag-blue { background: var(--accent-soft); color: var(--accent-deep); }
+    .tag-green { background: var(--emerald-soft); color: var(--emerald-deep); }
+    .tag-red { background: var(--crimson-soft); color: var(--crimson-deep); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+
+    .insight-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 24px;
+      margin-top: 8px;
+      font-size: 13.8px;
+    }
+
+    .callout {
+      padding: 14px 18px;
+      background: var(--band);
+      border-left: 3px solid var(--accent-deep);
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    .callout.risk {
+      background: var(--crimson-soft);
+      border-left-color: var(--crimson);
+    }
+    .callout.positive {
+      background: var(--emerald-soft);
+      border-left-color: var(--emerald);
+    }
+
+    /* ===== Tables ===== */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--border-strong);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.2px;
+      text-align: left;
+    }
+    th {
+      background: var(--band);
+      color: var(--ink);
+      font-weight: 700;
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-secondary);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #FAFBFD; }
+    .num { font-family: var(--font-mono); white-space: nowrap; }
+
+    /* ===== Charts & SVG Figures ===== */
+    .figure-block {
+      margin: 20px 0;
+      padding: 18px 20px;
+      background: var(--band-alt);
+      border: 1px solid var(--border);
+    }
+    .figure-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .figure-sub {
+      font-size: 12.2px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+    .figure-block svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .figure-note {
+      font-size: 11.8px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    /* ===== Two-Column Grids ===== */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin: 14px 0;
+    }
+    .col-panel {
+      padding-top: 12px;
+      border-top: 2px solid var(--accent-deep);
+    }
+    .col-panel.china { border-top-color: var(--crimson); }
+
+    /* ===== Footer ===== */
+    footer {
+      padding: 32px 0 48px;
+      background: var(--band);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .source-list {
+      columns: 2;
+      column-gap: 28px;
+      padding-left: 18px;
+      margin: 12px 0 0;
+    }
+    .source-list li {
+      break-inside: avoid;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .kpi-item:nth-child(2) { border-right: none; }
+      .kpi-item:nth-child(1), .kpi-item:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .insight-grid, .two-col { grid-template-columns: 1fr; }
+      .source-list { columns: 1; }
+      .masthead h1 { font-size: 24px; }
+      .module-en { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== TOP BAR 1: ISSUE SWITCHER (.issue-nav) ===== -->
+  <nav class="issue-nav" aria-label="周报期数切换栏">
+    <div class="issue-nav-inner">
+      <div class="issue-nav-left">
+        <span class="issue-nav-label">ISSUES / 期数切换</span>
+        <div class="issue-pills" id="issuePills">
+          <a class="issue-pill active" href="./AI_Industry_Weekly_2026-12-14.html" aria-current="page">
+            <span>第 2 期（本期）</span>
+            <span class="pill-date">2026-12-14</span>
+          </a>
+          <a class="issue-pill" href="./AI_Industry_Weekly_2026-12-07.html">
+            <span>第 1 期（首期基准）</span>
+            <span class="pill-date">2026-12-07</span>
+          </a>
+        </div>
+      </div>
+      <div class="issue-pager" id="issuePager">
+        <a href="./AI_Industry_Weekly_2026-12-07.html">← 上一期（2026-12-07）</a>
+        <span class="issue-pager-sep">|</span>
+        <span class="disabled">下一期（2026-12-21 待发）→</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== TOP BAR 2: AUDIO BROADCAST BAR (.audio-bar) ===== -->
+  <div class="audio-bar-wrap">
+    <div class="audio-bar" aria-label="本期语音播报栏">
+      <div class="audio-bar-top">
+        <div class="audio-title-group">
+          <span class="audio-badge">AUDIO BRIEFING</span>
+          <span class="audio-title">本期语音播报｜2026年12月14日（第 2 期）</span>
+          <span class="audio-meta">周期：12月7日—12月13日 · 核心：FOMC加息 / 博通FY27 $125B / GPT-6.3 Astra / 华为昇腾百万片 / 欧盟AI产品责任法</span>
+        </div>
+        <div class="audio-speed-group" aria-label="播放倍速控制">
+          <span class="audio-speed-label">倍速</span>
+          <button type="button" class="speed-btn active" data-rate="1">1.0x</button>
+          <button type="button" class="speed-btn" data-rate="1.25">1.25x</button>
+          <button type="button" class="speed-btn" data-rate="1.5">1.5x</button>
+        </div>
+      </div>
+      <div class="audio-player-row">
+        <audio id="weeklyAudio" controls preload="metadata" src="./audio/AI_Industry_Weekly_2026-12-14.mp3">
+          您的浏览器不支持 HTML5 音频播放，请直接下载 <code>./audio/AI_Industry_Weekly_2026-12-14.mp3</code>。
+        </audio>
+        <span class="audio-file-hint">音频路径：./audio/AI_Industry_Weekly_2026-12-14.mp3</span>
+      </div>
+      <details class="audio-script">
+        <summary>展开查看本期完整语音播报文案</summary>
+        <div class="audio-script-body">
+          <h4>开场与核心定调</h4>
+          <p>各位好，今天是 2026 年 12 月 14 日，欢迎收听第 2 期《全球 AI 产业发展与商业化追踪周报》语音播报。过去一周（12 月 7 日至 12 月 13 日），美联储在凯文·沃什任内第二次加息 25 个基点，将联邦基金利率推升至 4.00% 到 4.25%，2027 年点阵图中枢上调 50 个基点至 4.6%，道指单日重挫 1,500 点，英伟达跌超 5%。与此同时，博通将 2027 财年 AI 半导体收入指引上调至 1,250 亿美元，股价逆势大涨 8.72%；OpenAI 发布 GPT-6.3 Astra，但媒体披露其 11 月企业级销售低于目标 42%；华为披露 2026 年昇腾芯片出货突破 100 万片；欧盟《修订后产品责任指令》于 12 月 9 日正式生效。这一周集中暴露了一个结构性分化：高利率正在迅速挤压高杠杆与慢变现的软件和算力债项，而定制 ASIC、液冷、HBM4 与低成本长时推理 Agent 正在穿越周期加速兑现。</p>
+
+          <h4>一、宏观高利率与硬件分化：博通与 Adobe 的冰火两重天</h4>
+          <p>12 月 9 日，美联储以 12 比 0 全票加息 25 个基点，18 名官员中有 17 人预计 2027 年还将加息 2 至 3 次。高利率重新成为 AI 资产定价的硬约束：资本市场不再为无现金流支撑的资本开支买单。典型对比出现在同一周的三家巨头身上。</p>
+          <p>第一是博通（Broadcom）。12 月 9 日公布的第四财季营收达到 354 亿美元、同比增长 97%，其中 AI 半导体营收 223 亿美元、同比暴增 245%，自由现金流高达 133 亿美元。CEO 陈福阳将 2027 财年 AI 芯片指引从 1,150 亿美元上调至 1,250 亿美元，Tomahawk 7 交换机加速放量。这证明超大规模云厂商的定制 ASIC 与高速互连订单具备极高确定性，且能直接转化为现金流。</p>
+          <p>第二是 Adobe 与甲骨文（Oracle）。Adobe 新任 CEO 首份财报显示，尽管 AI 优先产品年营收突破 4.5 亿美元并实现 3 倍增长，但总 ARR 增速放缓至 9.5%，2027 财年指引仅约 5.1%，大幅低于市场预期。这说明传统 SaaS 的 AI 增值功能，目前尚不足以对冲生成式工具对席位增长的侵蚀。而甲骨文在 12 月 14 日盘后财报前，年内股价已腰斩，5 年期 CDS 逼近 400 个基点，反映债券市场对“举债建算力”模式的高度警惕。此外，台积电 11 月营收同比大增 63.5% 至 5,619 亿新台币，新思科技积压订单创 140 亿美元新高，说明最上游的制造与 EDA 依然紧俏。</p>
+
+          <h4>二、前沿模型与算力经济学：推理降本 77%，安全红线逼近</h4>
+          <p>12 月 11 日，OpenAI 发布 GPT-6.3 Astra，支持 105 万上下文与 24 小时以上持久化运行模式。更值得关注的是成本变化：在 Artificial Analysis 综合基准上，GPT-6.3 Astra 位列全球第二，但单任务成本仅 6.13 美元，较 Claude Fable 5.2 的 26.54 美元低了 77%；在 Terminal-Bench 4.1 上，其以 4.40 美元完成了比对手 49.98 美元更高的得分。同时，Meta 将 Muse Ember 1.1 降价 30% 并取消 3 倍长上下文溢价；Anthropic 和 Google 也分别精简了 80% 至 90% 的 Agent 框架冗余，直接将运行成本砍半。底层逻辑很清晰：2026 年底的竞争焦点，已从“谁的参数更大”切换为“谁能在长时 Agent 任务中把单位推理成本压到商业可承受区间”。</p>
+          <p>但商业化与安全风险同样凸显。WSJ 与 TechCrunch 披露 OpenAI 11 月企业级销售低于目标 42%，说明单纯靠模型迭代并不能自动完成企业级落地。另一边，Anthropic 于 12 月 10 日披露内部 Model 7 评估，首次承认现有防线无法可靠拦截内部失控部署，自动化研发加速达 2.17 倍，并决定将下一代预训练推迟至 2027 年 1 月。安全不再是学术议题，已直接影响顶级实验室的研发节奏。</p>
+
+          <h4>三、物理基础设施与供应链重构：三星 145 亿美元豪赌液冷与 HBM4 变局</h4>
+          <p>当单机柜功耗突破百千瓦，散热与存储正在成为决定算力上限的刚性瓶颈。12 月 8 日至 9 日，三星以 145 亿美元全现金收购美国 AI 液冷企业 Modexus，一举拿下 10 个国家的 29 座工厂。Dell'Oro 预计 2026 年全球液冷市场突破 120 亿美元，2030 年逼近 300 亿美元。同时，Counterpoint 数据显示，2026 年第三季度三星 HBM 营收份额同比大涨 12 个百分点至 35%，SK 海力士回落至 44%，美光稳守 21%，三家均已实现 HBM4 营收出货。HBM 从一家独大进入三强贴身肉搏，有助于在 2027 年缓解上游内存通胀压力。</p>
+          <p>硬件终端方面，Google 推出 395 美元起的 Gemini 4 Live 智能眼镜，重仅 41 克、续航 9 小时，拿到 Engadget 8.4 分高评；反观 OpenAI 正式确认 2026 年不会发布硬件设备，而特斯拉与 SpaceX 3.4 万亿美元的合并谈判也于 12 月 7 日宣告破裂。端侧 AI 硬件的商业化节奏正在明显分化。</p>
+
+          <h4>四、中国 AI 产业：算力破百万、大厂重组与港股重估</h4>
+          <p>国内市场本周释放出三条关键信号。第一是国产算力跨过规模门槛：华为轮值董事长徐直军于 12 月 12 日透露，2026 年昇腾芯片出货突破 100 万片，预计未来五年增长 10 倍，但同时坦承先进制程与供给仍是硬约束；阿里云灵骏真武 M890 在中卫落地 10 万卡单集群，Kimi 完成 128 卡昇腾 950 适配。国产算力正从“能用”迈向“大规模集群实战”，但地方智算中心 71.4% 的机架利用率也提示局部产能过剩风险。</p>
+          <p>第二是组织与商业化聚焦：字节跳动启动 2021 年以来最大架构调整，CEO 梁汝波亲自挂帅 Seed 模型；阿里整合 Qwen 办公、钉钉、Qoder 成立企业 AI 事业部。第三是资本与具身智能突破：MiniMax 纳入恒生中国企业指数并开源 MFlashKV，周涨幅高达 46.46%，南向资金净流入居首；路透报道 DeepSeek 正筹备科创板 IPO、目标估值 2,500 亿美元（待官方确认）。具身智能领域，智元机器人 Genie G2 在领益智造实现 1 周零驻场自部署，银河通用突破 100 万工业自主运行小时，标志人形机器人开始走出演示视频、进入真实产线计费周期。</p>
+
+          <h4>五、安全警报与全球监管拐点</h4>
+          <p>本周发生了三起必须引起企业高度警惕的安全与监管事件：其一，名为“AI Hulud”的蠕虫在 44 分钟内污染了近 400 个 GitHub 仓库，Pluto Security 在氛围编程（vibe-coded）的 MCP 服务器中发现超 100 个漏洞，马里兰州宣布美国历史上首个因 AI 网络攻击触发的州级紧急状态；其二，欧盟《修订后产品责任指令》于 12 月 9 日正式生效，首次将软件与 AI 纳入无过错严格责任且实行举证责任倒置，意味着出海欧洲的 AI 软硬件厂商面临实质性法律敞口；其三，美国众议院因 FISA 捆绑条款暂缓 FY2027 国防授权法案程序性投票，英伟达 CEO 黄仁勋出席国会闭门听证会并把个人基本年薪降至 1 美元，美方对芯片走私的执法与合规审查仍在加码。</p>
+
+          <h4>结语与下周前瞻</h4>
+          <p>展望 12 月 14 日至 20 日，重点盯紧三个验证节点：12 月 14 日盘后的甲骨文财报（检验高杠杆算力云的信用底线）、12 月 17 日的美光科技财报（615 亿美元指引将直接验证 HBM4 景气度），以及 12 月 15 日多家大模型厂商的 API 调价与旧模型退市落地。以上就是本期全部内容，我们下周一见。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <!-- ===== MASTHEAD ===== -->
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-kicker">GLOBAL AI INDUSTRY &amp; COMMERCIALIZATION WEEKLY · ISSUE #02</div>
+      <h1>全球AI产业发展与商业化追踪周报</h1>
+      <p class="masthead-sub">高利率重塑AI估值纪律：博通定制ASIC穿越周期、推理成本单任务暴降77%、华为昇腾破百万片与欧盟AI严格责任法生效</p>
+      <div class="meta-strip">
+        <span><strong>发布日期：</strong><span class="mono">2026-12-14</span>（周一）</span>
+        <span><strong>覆盖窗口：</strong><span class="mono">2026-12-07 00:00 — 2026-12-13 23:59 (UTC+8)</span></span>
+        <span><strong>研究范围：</strong>美国 · 中国 · 欧洲 · 日韩</span>
+        <span><strong>基准对比：</strong>第 1 期（<a href="./AI_Industry_Weekly_2026-12-07.html">2026-12-07</a>）</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== STICKY SECTION NAVIGATION ===== -->
+  <nav class="sec-nav" aria-label="章节快速导航">
+    <div class="sec-nav-inner">
+      <a href="#sec-01">01 核心洞察</a>
+      <a href="#sec-02">02 底层技术</a>
+      <a href="#sec-03">03 产业图谱</a>
+      <a href="#sec-04">04 规模化与普及</a>
+      <a href="#sec-05">05 中美大厂</a>
+      <a href="#sec-06">06 新兴公司</a>
+      <a href="#sec-07">07 应用场景</a>
+      <a href="#sec-08">08 资本与投融资</a>
+      <a href="#sec-09">09 产业辩论</a>
+      <a href="#sec-10">10 监管与地缘</a>
+      <a href="#sec-11">11 周度仪表盘</a>
+      <a href="#sec-12">12 展望与假设</a>
+    </div>
+  </nav>
+
+  <!-- ===== TOP KPI STRIP ===== -->
+  <div class="container">
+    <div class="kpi-strip">
+      <div class="kpi-item">
+        <div class="kpi-label">美联储基准利率（12/9 决议）</div>
+        <div class="kpi-value">4.00–4.25%</div>
+        <div class="kpi-delta down">+25 bps（12-0全票）· 27年点阵图 4.6%</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">博通 FY27 AI 半导体指引</div>
+        <div class="kpi-value">$125.0B</div>
+        <div class="kpi-delta up">较前值 $115B 上调 +$10B · 周五 +8.72%</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">GPT-6.3 Astra 单任务推理成本</div>
+        <div class="kpi-value">$6.13</div>
+        <div class="kpi-delta up">较 Claude Fable 5.2 ($26.54) 降 -76.9%</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">华为昇腾 2026 年芯片出货</div>
+        <div class="kpi-value">&gt;1,000,000片</div>
+        <div class="kpi-delta up">官方首破百万里程碑 · 5年目标10x</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- ==================== 01. EXECUTIVE SUMMARY ==================== -->
+    <section class="module" id="sec-01">
+      <div class="module-header">
+        <span class="module-num">01</span>
+        <h2>本周核心洞察</h2>
+        <span class="module-en">EXECUTIVE SUMMARY</span>
+      </div>
+
+      <div class="callout">
+        <strong>本周主线判断：</strong>2026 年第 50 周是 AI 产业“资本纪律回归”与“推理成本坍缩”并行的分水岭。美联储鹰派加息与 2027 年更高利率路径直接刺破了高杠杆算力云（Oracle 5Y CDS 逼近 400 bps）和慢增速传统 SaaS（Adobe FY27 指引仅 +5.1%）的估值溢价；但拥有硬现金流壁垒的定制 ASIC（博通）、先进代工（台积电）、液冷基础设施（三星 145 亿美元并购 Modexus）以及推理性价比跃迁的新一代长时 Agent（GPT-6.3 Astra）逆势走强。
+      </div>
+
+      <ul class="insight-list">
+        <li class="insight-item">
+          <div class="insight-head">
+            <span class="tag tag-red">宏观流动性</span>
+            <span class="insight-title">1. 美联储 12-0 全票加息 25 bps 至 4.00%–4.25%，2027 点阵图中枢跳升至 4.6%</span>
+          </div>
+          <div class="insight-grid">
+            <div><strong>核心事件与数据：</strong>12 月 9 日，美联储主席凯文·沃什任内第二次加息，18 名官员中 17 人预计 2027 年再加息 2–3 次；2026E GDP 2.9%、核心 PCE 3.3%，2027E 核心 PCE 2.7%（Federal Reserve 12/9 声明与 SEP）。12 月 10 日道指大跌 1,500 点，NVDA 跌超 5%。</div>
+            <div><strong>产业影响：</strong>构成<strong>长期结构性约束</strong>。无风险利率重回 4%+ 显著抬升数据中心项目融资成本，加速淘汰依靠债务扩张的二三线算力云，利好现金流充沛的超大规模云厂商与高毛利芯片龙头。</div>
+          </div>
+        </li>
+
+        <li class="insight-item">
+          <div class="insight-head">
+            <span class="tag tag-green">硬件与算力</span>
+            <span class="insight-title">2. 博通 Q4 AI 半导体收入暴增 245% 至 223 亿美元，上调 FY27 指引至 1,250 亿美元</span>
+          </div>
+          <div class="insight-grid">
+            <div><strong>核心事件与数据：</strong>12 月 9 日博通公布 FY26 Q4 营收 354 亿美元（+97% YoY），FCF 133 亿美元，宣布 200 亿美元回购；Q1 FY27 AI 指引 260 亿美元（+209% YoY），FY27 指引由 1,150 亿上调至 1,250 亿美元，Tomahawk 7 放量，12 月 11 日股价收涨 +8.72% 至 $350.80（Broadcom IR）。</div>
+            <div><strong>产业影响：</strong>确认定制 ASIC + 高速以太网交换机已从补充方案升级为超大规模推理集群的核心底座，直接分流通用 GPU 在推理侧的增量预算，对台积电先进封装与光模块链形成强支撑。</div>
+          </div>
+        </li>
+
+        <li class="insight-item">
+          <div class="insight-head">
+            <span class="tag tag-blue">前沿模型</span>
+            <span class="insight-title">3. OpenAI 发布 GPT-6.3 Astra 打破推理成本曲线，但 11 月企业销售低于目标 42%</span>
+          </div>
+          <div class="insight-grid">
+            <div><strong>核心事件与数据：</strong>12 月 11 日发布 GPT-6.3 Astra（1.05M 上下文、24h+ 持久化运行，&lt;272K 定价 $8/$40），AA 智能指数 64 居全球第 2，单任务成本 $6.13 远低于 Claude Fable 5.2 的 $26.54（OpenAI / Artificial Analysis）。但 12 月 12 日媒体披露 OpenAI 11 月企业销售低于目标 42%，环比仅 +1%（WSJ / TechCrunch）。</div>
+            <div><strong>产业影响：</strong>技术侧证明“长时运行 + 低单任务成本”成熟；商业侧暴露企业级采购的深层摩擦——模型变强不等于企业流程自动重构，纯 API 模型商面临定价权与交付深度的双重考验。</div>
+          </div>
+        </li>
+
+        <li class="insight-item">
+          <div class="insight-head">
+            <span class="tag tag-red">AI 安全</span>
+            <span class="insight-title">4. Anthropic 披露 Model 7 内部失控监测盲区，推迟下一代预训练至 2027 年 1 月</span>
+          </div>
+          <div class="insight-grid">
+            <div><strong>核心事件与数据：</strong>12 月 10 日 Anthropic 更新风险报告，承认现有安全防线无法可靠识别内部模型失控部署，自动化研发（Automated R&amp;D）加速倍率升至 2.17x，并将下一代预训练推迟至 2027 年 1 月（Anthropic Risk Report）。同日 Dario Amodei 当选《时代》2026 年度人物。</div>
+            <div><strong>产业影响：</strong>前沿实验室首次因内部安全评估主动延后预训练周期，叠加微软 Brad Smith 呼吁 2027H1 联邦 AI 安全立法与云端 KYC，标志着 AI 安全进入硬合规与研发节拍约束期。</div>
+          </div>
+        </li>
+
+        <li class="insight-item">
+          <div class="insight-head">
+            <span class="tag tag-green">基础设施</span>
+            <span class="insight-title">5. 三星 145 亿美元全现金收购美国液冷巨头 Modexus，HBM 份额猛增至 35%</span>
+          </div>
+          <div class="insight-grid">
+            <div><strong>核心事件与数据：</strong>12 月 8–9 日三星以每股 $267.35、总价 145 亿美元收购 Modexus（10 国 29 座工厂）。Counterpoint（12/13）显示 Q3 2026 HBM 营收份额：SK 海力士 44%（-12pt）、三星 35%（+12pt）、美光 21%，三家均实现 HBM4 创收。</div>
+            <div><strong>产业影响：</strong>三星通过“HBM4 + 液冷物理基础设施”双线突围，打破 SK 海力士在 HBM 的垄断溢价，同时印证液冷（2026 年 &gt;$120 亿，2030 年近 $300 亿）已成百千瓦级机柜的刚性标配。</div>
+          </div>
+        </li>
+
+        <li class="insight-item">
+          <div class="insight-head">
+            <span class="tag tag-amber">中国算力</span>
+            <span class="insight-title">6. 华为昇腾 2026 年出货突破 100 万片，阿里落地 10 万卡单集群，MiniMax 港股大涨 46%</span>
+          </div>
+          <div class="insight-grid">
+            <div><strong>核心事件与数据：</strong>12 月 12 日徐直军透露 2026 年昇腾芯片出货破百万片、5 年目标增 10 倍，华为年营收超万亿人民币，但警示先进制程与供给仍受限（联合早报）。阿里中卫灵骏 M890 扩至 10 万卡单集群；MiniMax 入选国企指数、开源 MFlashKV，周涨 46.46%（TechFlow）。</div>
+            <div><strong>产业影响：</strong>国产算力跨过百万片级商用门槛，生态适配向大模型训练推理纵深推进；同时地方 AIDC 71.4% 机架利用率预警表明国内算力投资正从粗放扩容转向高利用率的头部集中。</div>
+          </div>
+        </li>
+
+        <li class="insight-item">
+          <div class="insight-head">
+            <span class="tag tag-red">合规与安全</span>
+            <span class="insight-title">7. 欧盟《修订后产品责任指令》正式生效，“AI Hulud”蠕虫与 MCP 漏洞敲响 Agent 安全警钟</span>
+          </div>
+          <div class="insight-grid">
+            <div><strong>核心事件与数据：</strong>12 月 9 日欧盟 2024/2853 指令生效，软件与 AI 纳入无上限严格责任且举证责任倒置（DWT）。安全侧，“AI Hulud”蠕虫 44 分钟污染 345–400 个 GitHub 仓库（Air Security），Pluto Security 披露 100+ 氛围编程 MCP 漏洞，马里兰州宣布全美首个 AI 网攻州级紧急状态；F5 以 7 亿美元收购 Agent 安全商 Zenity。</div>
+            <div><strong>产业影响：</strong><strong>长期结构性转折</strong>。2027 年企业部署自主 Agent 的首要前置条件将从“能力演示”转向“沙箱权限、责任险与运行期安全审计”，Agent 安全独立赛道迎来并购与支出爆发。</div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="callout positive">
+        <strong>短期热点 vs. 长期结构性变化：</strong>特斯拉—SpaceX 3.4 万亿美元合并告吹、OpenAI 确认 2026 年不发硬件、TIME 年度人物效应属于短期情绪扰动；而<strong>高利率下的算力资本纪律、ASIC 推理渗透、Agent 推理成本骤降 70%+、百千瓦液冷标配化、国产百万片级算力闭环、以及欧盟无过错 AI 法律责任</strong>均为跨年度结构性变量。
+      </div>
+    </section>
+
+    <!-- ==================== 02. AI TECHNOLOGY FRONTIER ==================== -->
+    <section class="module" id="sec-02">
+      <div class="module-header">
+        <span class="module-num">02</span>
+        <h2>AI底层技术进展</h2>
+        <span class="module-en">AI TECHNOLOGY FRONTIER</span>
+      </div>
+
+      <p>本周技术演进围绕三条主线展开：<strong>（1）长时持久化 Agent 与框架极简主义（Harness Stripping）</strong>、<strong>（2）SSD 级 KV 缓存卸载与推理成本坍缩</strong>、<strong>（3）NeurIPS 2026 揭示的强化学习级联范式与评测可信度危机</strong>。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>技术方向</th>
+              <th>本周代表突破</th>
+              <th>解决的核心问题与实质跃迁</th>
+              <th>成熟度阶段</th>
+              <th>对产业格局影响</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>长时推理与持久化 Agent</strong></td>
+              <td>OpenAI <strong>GPT-6.3 Astra</strong>（24h+ Persistent Mode, 1.05M 上下文）</td>
+              <td>解决复杂多步工程任务中状态丢失与高昂 Token 消耗问题；Terminal-Bench 4.1 达 67.3% 且成本仅 $4.40（对比 Fable 5.2 65.8% / $49.98）。</td>
+              <td><span class="tag tag-green">商业化部署</span></td>
+              <td>重塑自主软件工程与后台批处理经济性，倒逼竞品压缩推理溢价。</td>
+            </tr>
+            <tr>
+              <td><strong>Agent 极简框架（Harness Stripping）</strong></td>
+              <td>Anthropic 削减 Claude Code 系统提示词 &gt;80%；Google 削减 90% Agent 编排层（The New Stack）</td>
+              <td>前沿模型原生工具调用与纠错能力已超越人工硬编码工作流；去除冗余脚手架后基准无损、推理成本直接腰斩。</td>
+              <td><span class="tag tag-green">产品化落地</span></td>
+              <td>挤压纯“复杂编排胶水层”初创企业生存空间，价值向模型原生能力与安全沙箱两端集中。</td>
+            </tr>
+            <tr>
+              <td><strong>推理内存卸载（KV Cache）</strong></td>
+              <td>MiniMax 开源 <strong>MFlashKV</strong>（SSD KV Offload）</td>
+              <td>打破长上下文高并发推理中的 HBM 显存墙，通过高速 SSD 分层卸载将超长上下文缓存成本降低 &gt;99%。</td>
+              <td><span class="tag tag-blue">开源工程化</span></td>
+              <td>显著提升国产卡与存量 GPU 集群的长上下文并发吞吐，利好高性能企业级 NVMe SSD。</td>
+            </tr>
+            <tr>
+              <td><strong>级联强化学习（Cascaded RL）</strong></td>
+              <td>NeurIPS 2026 Best Paper：NVIDIA <strong>Nemotron-Cascade</strong>（14B）</td>
+              <td>在 14B 轻量参数下通过分阶段级联 RL 拿下 IOI 2025 银牌，证明小模型在垂直高难度推理上可逼近超大闭源模型。</td>
+              <td><span class="tag tag-amber">学术验证→产品化</span></td>
+              <td>加速端侧与企业私有化部署 14B–32B 专精推理模型，降低对超大云端 API 的绝对依赖。</td>
+            </tr>
+            <tr>
+              <td><strong>多模态与 3D / AI for Science</strong></td>
+              <td>Google <strong>Nano Banana 3</strong>（8K 分层 SVG）、<strong>AlphaFold Kinome</strong>（1.547 亿预测）；腾讯 <strong>Hy3D PolyGen 3.0</strong>（15 秒 4K 拓扑）</td>
+              <td>图像从像素生成迈向可编辑分层矢量（Google Blog）；生命科学从静态蛋白结构延伸至细胞内激酶信号网络（DeepMind）。</td>
+              <td><span class="tag tag-blue">产品化 / 科研商用</span></td>
+              <td>直接冲击传统创意设计软件（Adobe 增速承压）与游戏 3D 美术管线；加速靶点发现。</td>
+            </tr>
+            <tr>
+              <td><strong>具身智能与评测反思</strong></td>
+              <td>NeurIPS 2026 Runner-Up：<strong>HABIT</strong> VLA 数据集；1,134 次简历偏见评测元研究</td>
+              <td>HABIT 补齐双臂精细操作数据短板；评测元研究发现更换提示微调导致 26% 结论翻转，揭示静态基准的严重脆弱性。</td>
+              <td><span class="tag tag-amber">实验室验证</span></td>
+              <td>行业正从静态排行榜转向真实生产环境任务完成率与对抗性鲁棒测试。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 03. AI INDUSTRY LANDSCAPE ==================== -->
+    <section class="module" id="sec-03">
+      <div class="module-header">
+        <span class="module-num">03</span>
+        <h2>AI产业链与技术层图谱（L0–L7）</h2>
+        <span class="module-en">AI INDUSTRY LANDSCAPE</span>
+      </div>
+
+      <!-- SVG 1: L0-L7 Industry Architecture & Weekly Signals -->
+      <div class="figure-block">
+        <div class="figure-title">图 1｜全球 AI 产业八层技术栈（L0–L7）价值分布与本周结构性变化</div>
+        <div class="figure-sub">标注各层级核心瓶颈、价值获取能力（高/中/分化）及 2026 年第 50 周关键变量</div>
+        <svg viewBox="0 0 980 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="全球AI产业L0到L7技术层图谱">
+          <rect width="980" height="390" fill="#FFFFFF" rx="4" />
+          <text x="20" y="24" font-size="11" font-weight="700" fill="#64748B" font-family="ui-monospace, monospace">LAYER</text>
+          <text x="195" y="24" font-size="11" font-weight="700" fill="#64748B" font-family="ui-monospace, monospace">CORE PLAYERS &amp; ECOSYSTEM</text>
+          <text x="580" y="24" font-size="11" font-weight="700" fill="#64748B" font-family="ui-monospace, monospace">WEEKLY SIGNAL (DEC 7–13)</text>
+          <text x="860" y="24" font-size="11" font-weight="700" fill="#64748B" font-family="ui-monospace, monospace">VALUE CAPTURE</text>
+          <line x1="16" y1="32" x2="964" y2="32" stroke="#0F172A" stroke-width="1.5" />
+
+          <!-- L7 -->
+          <rect x="16" y="40" width="948" height="38" fill="#F8FAFC" />
+          <rect x="16" y="40" width="6" height="38" fill="#1D4ED8" />
+          <text x="32" y="63" font-size="12" font-weight="700" fill="#0F172A">L7 物理AI与终端</text>
+          <text x="195" y="63" font-size="12" fill="#334155">Google眼镜 · Tesla · 智元 · 银河通用 · 宇树 · Apple</text>
+          <text x="580" y="63" font-size="12" fill="#047857">Google $395眼镜发榜；智元1周自部署；银河通用破百万小时</text>
+          <rect x="860" y="49" width="88" height="20" rx="3" fill="#FFFBEB" />
+          <text x="904" y="63" text-anchor="middle" font-size="11" font-weight="600" fill="#B45309">早期分化</text>
+
+          <!-- L6 -->
+          <rect x="16" y="83" width="948" height="38" fill="#FFFFFF" />
+          <rect x="16" y="83" width="6" height="38" fill="#1D4ED8" />
+          <text x="32" y="106" font-size="12" font-weight="700" fill="#0F172A">L6 AI应用层</text>
+          <text x="195" y="106" font-size="12" fill="#334155">Cursor · Rogo · Adobe · ChatGPT Health · 钉钉/飞书</text>
+          <text x="580" y="106" font-size="12" fill="#B91C1C">Adobe FY27指引失速(+5.1%)；Rogo $100M ARR获29/30大行</text>
+          <rect x="860" y="92" width="88" height="20" rx="3" fill="#FEF2F2" />
+          <text x="904" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#991B1B">剧烈洗牌</text>
+
+          <!-- L5 -->
+          <rect x="16" y="126" width="948" height="38" fill="#F8FAFC" />
+          <rect x="16" y="126" width="6" height="38" fill="#2563EB" />
+          <text x="32" y="149" font-size="12" font-weight="700" fill="#0F172A">L5 中间件与Agent</text>
+          <text x="195" y="149" font-size="12" fill="#334155">Claude Code · MCP · Exa · Zenity(F5) · LangChain</text>
+          <text x="580" y="149" font-size="12" fill="#B91C1C">Harness精简80-90%；MCP百漏洞；F5 $700M收购Zenity</text>
+          <rect x="860" y="135" width="88" height="20" rx="3" fill="#EFF6FF" />
+          <text x="904" y="149" text-anchor="middle" font-size="11" font-weight="600" fill="#1E3A8A">安全重构</text>
+
+          <!-- L4 -->
+          <rect x="16" y="169" width="948" height="38" fill="#FFFFFF" />
+          <rect x="16" y="169" width="6" height="38" fill="#1E3A8A" />
+          <text x="32" y="192" font-size="12" font-weight="700" fill="#0F172A">L4 基础模型层</text>
+          <text x="195" y="192" font-size="12" fill="#334155">OpenAI · Anthropic · DeepMind · Meta · DeepSeek · MiniMax</text>
+          <text x="580" y="192" font-size="12" fill="#1D4ED8">GPT-6.3降本77%；Model 7延期预训练；Meta降价30%</text>
+          <rect x="860" y="178" width="88" height="20" rx="3" fill="#FFFBEB" />
+          <text x="904" y="192" text-anchor="middle" font-size="11" font-weight="600" fill="#B45309">毛利承压</text>
+
+          <!-- L3 -->
+          <rect x="16" y="212" width="948" height="38" fill="#F8FAFC" />
+          <rect x="16" y="212" width="6" height="38" fill="#047857" />
+          <text x="32" y="235" font-size="12" font-weight="700" fill="#0F172A">L3 数据与工程</text>
+          <text x="195" y="235" font-size="12" fill="#334155">Scale · Mercor · MFlashKV · Velox(LF) · vLLM</text>
+          <text x="580" y="235" font-size="12" fill="#334155">Google暂停Mercor合作；MFlashKV降缓存成本&gt;99%</text>
+          <rect x="860" y="221" width="88" height="20" rx="3" fill="#ECFDF5" />
+          <text x="904" y="235" text-anchor="middle" font-size="11" font-weight="600" fill="#065F46">稳健增长</text>
+
+          <!-- L2 -->
+          <rect x="16" y="255" width="948" height="38" fill="#FFFFFF" />
+          <rect x="16" y="255" width="6" height="38" fill="#047857" />
+          <text x="32" y="278" font-size="12" font-weight="700" fill="#0F172A">L2 算力与云设施</text>
+          <text x="195" y="278" font-size="12" fill="#334155">AWS · Azure · GCP · OCI · 阿里云 · 火山引擎</text>
+          <text x="580" y="278" font-size="12" fill="#B91C1C">OCI CDS近400bps；阿里中卫10万卡；地方AIDC利用率71.4%</text>
+          <rect x="860" y="264" width="88" height="20" rx="3" fill="#FFFBEB" />
+          <text x="904" y="278" text-anchor="middle" font-size="11" font-weight="600" fill="#B45309">利率承压</text>
+
+          <!-- L1 -->
+          <rect x="16" y="298" width="948" height="38" fill="#ECFDF5" />
+          <rect x="16" y="298" width="6" height="38" fill="#065F46" />
+          <text x="32" y="321" font-size="12" font-weight="700" fill="#0F172A">L1 半导体与硬件</text>
+          <text x="195" y="321" font-size="12" fill="#334155">NVIDIA · Broadcom · TSMC · 三星/SKH/美光 · 华为昇腾 · SNPS</text>
+          <text x="580" y="321" font-size="12" fill="#065F46">博通$125B指引；TSMC +63.5%；昇腾破百万；三星HBM 35%</text>
+          <rect x="860" y="307" width="88" height="20" rx="3" fill="#065F46" />
+          <text x="904" y="321" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">最强捕获</text>
+
+          <!-- L0 -->
+          <rect x="16" y="341" width="948" height="38" fill="#F8FAFC" />
+          <rect x="16" y="341" width="6" height="38" fill="#065F46" />
+          <text x="32" y="364" font-size="12" font-weight="700" fill="#0F172A">L0 能源与物理设施</text>
+          <text x="195" y="364" font-size="12" fill="#334155">Modexus(三星) · Vertiv · 维谛 · 核电/燃气轮机 · 储能</text>
+          <text x="580" y="364" font-size="12" fill="#065F46">三星$14.5B全现金收购Modexus；全球液冷2026破$120亿</text>
+          <rect x="860" y="350" width="88" height="20" rx="3" fill="#047857" />
+          <text x="904" y="364" text-anchor="middle" font-size="11" font-weight="600" fill="#FFFFFF">刚性通胀</text>
+        </svg>
+        <div class="figure-note">注：保留第 1 期基准产业链格局并增量标注第 2 期（12 月 7–13 日）核心变动；跨层巨头（如 Google、华为、阿里、NVIDIA）在对应层级交叉体现。</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>技术层级</th>
+              <th>细分赛道</th>
+              <th>美国代表企业</th>
+              <th>中国代表企业</th>
+              <th>其他地区企业</th>
+              <th>新兴参与者</th>
+              <th>本周变化</th>
+              <th>商业化阶段</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>L0 能源与物理</strong></td>
+              <td>液冷、配电、核电/储能、AIDC</td>
+              <td>Vertiv、Modexus（被并购）、GE Vernova、Constellation</td>
+              <td>英维克、申菱环境、曙光数创、国家电网</td>
+              <td>Samsung（韩国并购切入）、Schneider Electric（法）</td>
+              <td>ZaiNar（5G 空间感知基础设施）</td>
+              <td>三星 145 亿美元现金收购 Modexus；Dell'Oro 确认 2026 液冷破 120 亿美元</td>
+              <td>规模化部署</td>
+            </tr>
+            <tr>
+              <td><strong>L1 半导体与硬件</strong></td>
+              <td>GPU、ASIC、HBM、EDA、代工、光模块</td>
+              <td>NVIDIA、Broadcom、AMD、Micron、Synopsys</td>
+              <td>华为昇腾、寒武纪、海光、中际旭创</td>
+              <td>TSMC（中国台湾）、SK Hynix / Samsung（韩）、ASML（荷）</td>
+              <td>Groq、Cerebras、燧原/壁仞</td>
+              <td>博通 FY27 AI 指引上调至 1250 亿美元；TSMC 11月 +63.5%；昇腾破百万片；三星 HBM 份额升至 35%</td>
+              <td>成熟商业化 / 供不应求</td>
+            </tr>
+            <tr>
+              <td><strong>L2 算力与云</strong></td>
+              <td>公有云、AI 算力集群、算力调度</td>
+              <td>AWS、Microsoft Azure、Google Cloud、Oracle OCI、CoreWeave</td>
+              <td>阿里云、火山引擎、腾讯云、华为云</td>
+              <td>SoftBank（日）、Mistral Compute（法）、Naver（韩）</td>
+              <td>Nebius、Crusoe</td>
+              <td>OCI 财报前 CDS 逼近 400 bps；阿里中卫 10 万卡单集群上线；软银剥离 SkyVault</td>
+              <td>规模化部署（财务分化）</td>
+            </tr>
+            <tr>
+              <td><strong>L3 数据与工程</strong></td>
+              <td>数据标注、推理引擎、评估、AI 安全</td>
+              <td>Scale AI、Mercor、Databricks、vLLM、F5/Zenity</td>
+              <td>海天瑞声、MiniMax（MFlashKV 开源）</td>
+              <td>Aleph Alpha（德）</td>
+              <td>Zenity（被收购）、Pluto Security</td>
+              <td>Google 暂停 Mercor 合作；Meta 将 Velox 捐赠 Linux 基金会；MFlashKV 降缓存成本 &gt;99%</td>
+              <td>早期商业化→规模化</td>
+            </tr>
+            <tr>
+              <td><strong>L4 基础模型</strong></td>
+              <td>通用/推理模型、多模态、世界模型、开源</td>
+              <td>OpenAI、Anthropic、Google DeepMind、Meta、xAI</td>
+              <td>DeepSeek、阿里 Qwen、字节 Seed、MiniMax、智谱、月之暗面、腾讯混元</td>
+              <td>Mistral（法）、Sakana AI（日）</td>
+              <td>Latent Labs（AI 蛋白设计）</td>
+              <td>GPT-6.3 Astra 发布；Anthropic Model 7 推迟预训练；Meta 降价 30%；DeepSeek 传冲刺科创板</td>
+              <td>规模化部署（价格战深化）</td>
+            </tr>
+            <tr>
+              <td><strong>L5 中间件与 Agent</strong></td>
+              <td>Agent 框架、MCP、搜索索引、工具调用</td>
+              <td>Anthropic（Claude Code/MCP）、OpenAI、Exa、LangChain</td>
+              <td>阿里企业 AI 事业部、扣子（Coze）、Dify</td>
+              <td>Opper（欧）</td>
+              <td>Exa（$7B 估值）</td>
+              <td>Anthropic/Google 大幅精简 Harness；Exa 融资 5 亿美元达 $100M ARR；MCP 曝百余漏洞</td>
+              <td>PMF→早期商业化</td>
+            </tr>
+            <tr>
+              <td><strong>L6 AI 应用层</strong></td>
+              <td>Coding、金融、医疗、创意设计、企业办公</td>
+              <td>Cursor、GitHub Copilot、Adobe、Rogo、Setpoint、OpenAI Health</td>
+              <td>钉钉 AI、金山办公、阶跃星辰、商汤</td>
+              <td>Hitachi（日，联手 Sakana）、Naver 物流（韩）</td>
+              <td>Rogo（$3.75B）、GoodVision AI（Nasdaq）</td>
+              <td>Adobe 增速放缓；Rogo 拿下 29/30 顶级投行达 $100M ARR；ChatGPT Health 接入三大医疗网</td>
+              <td>Coding 普及 / 垂直加速</td>
+            </tr>
+            <tr>
+              <td><strong>L7 物理 AI 与终端</strong></td>
+              <td>人形机器人、自动驾驶、AI 眼镜、手机/PC</td>
+              <td>Tesla、Google/Warby Parker、Meta Ray-Ban、Apple</td>
+              <td>智元机器人、银河通用、宇树、华为终端</td>
+              <td>Samsung（眼镜硬件制造）</td>
+              <td>Mecka（$1.4B 触觉数据手套）</td>
+              <td>Google $395 眼镜获 8.4 分；OpenAI 2026 无硬件；智元 1 周自部署；银河通用破百万工时</td>
+              <td>技术验证→早期商业化</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 04. SCALING & MASS ADOPTION ==================== -->
+    <section class="module" id="sec-04">
+      <div class="module-header">
+        <span class="module-num">04</span>
+        <h2>产业规模化与大众普及</h2>
+        <span class="module-en">SCALING &amp; MASS ADOPTION</span>
+      </div>
+
+      <p>本周数据呈现典型的<strong>“上游硬供给高景气 + 中游推理单价暴跌 + 下游企业级渗透率分化”</strong>三层剪刀差。</p>
+
+      <!-- SVG 2: HBM Share & Per-Task Cost Comparison -->
+      <div class="figure-block">
+        <div class="figure-title">图 2｜上游 HBM 营收格局演变（Q3 2026）与前沿模型单任务推理成本对比（美元）</div>
+        <div class="figure-sub">左：Counterpoint Q3 2026 全球 HBM 营收份额（%）；右：Artificial Analysis &amp; Terminal-Bench 4.1 单任务实测成本（USD）</div>
+        <svg viewBox="0 0 980 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HBM市场份额与推理成本对比图">
+          <rect width="980" height="250" fill="#FFFFFF" rx="4" />
+
+          <!-- Left Panel: HBM Share -->
+          <text x="24" y="28" font-size="13" font-weight="700" fill="#0F172A">A. 全球 HBM 营收市场份额（Q3 2026）</text>
+          <text x="24" y="45" font-size="11" fill="#64748B">三家均已实现 HBM4 创收，三星同比暴增 +12 pct</text>
+
+          <text x="24" y="88" font-size="12" font-weight="600" fill="#334155">SK Hynix</text>
+          <rect x="110" y="73" width="242" height="22" rx="2" fill="#1E3A8A" />
+          <text x="360" y="88" font-size="12" font-weight="700" fill="#0F172A" font-family="ui-monospace, monospace">44% (-12pt YoY)</text>
+
+          <text x="24" y="132" font-size="12" font-weight="600" fill="#334155">Samsung</text>
+          <rect x="110" y="117" width="192.5" height="22" rx="2" fill="#047857" />
+          <text x="310" y="132" font-size="12" font-weight="700" fill="#047857" font-family="ui-monospace, monospace">35% (+12pt YoY)</text>
+
+          <text x="24" y="176" font-size="12" font-weight="600" fill="#334155">Micron</text>
+          <rect x="110" y="161" width="115.5" height="22" rx="2" fill="#64748B" />
+          <text x="234" y="176" font-size="12" font-weight="700" fill="#334155" font-family="ui-monospace, monospace">21% (稳健)</text>
+
+          <line x1="490" y1="20" x2="490" y2="225" stroke="#E2E8F0" stroke-width="1" />
+
+          <!-- Right Panel: Per-task Inference Cost -->
+          <text x="515" y="28" font-size="13" font-weight="700" fill="#0F172A">B. 前沿推理模型单任务实测成本（越低越优）</text>
+          <text x="515" y="45" font-size="11" fill="#64748B">GPT-6.3 Astra 在 AA 综合与终端编码任务中实现数量级降本</text>
+
+          <text x="515" y="80" font-size="11.5" font-weight="700" fill="#64748B">AA 综合基准（单任务）</text>
+          <text x="515" y="102" font-size="12" fill="#334155">Claude Fable 5.2</text>
+          <rect x="645" y="89" width="165" height="18" rx="2" fill="#94A3B8" />
+          <text x="818" y="102" font-size="12" font-weight="600" fill="#334155" font-family="ui-monospace, monospace">$26.54</text>
+
+          <text x="515" y="128" font-size="12" font-weight="600" fill="#0F172A">GPT-6.3 Astra</text>
+          <rect x="645" y="115" width="38" height="18" rx="2" fill="#1D4ED8" />
+          <text x="691" y="128" font-size="12" font-weight="700" fill="#1D4ED8" font-family="ui-monospace, monospace">$6.13 (-76.9%)</text>
+
+          <text x="515" y="164" font-size="11.5" font-weight="700" fill="#64748B">Terminal-Bench 4.1（编码 Agent）</text>
+          <text x="515" y="186" font-size="12" fill="#334155">Claude Fable 5.2</text>
+          <rect x="645" y="173" width="240" height="18" rx="2" fill="#94A3B8" />
+          <text x="892" y="186" font-size="12" font-weight="600" fill="#334155" font-family="ui-monospace, monospace">$49.98</text>
+
+          <text x="515" y="212" font-size="12" font-weight="600" fill="#0F172A">GPT-6.3 Astra</text>
+          <rect x="645" y="199" width="21" height="18" rx="2" fill="#047857" />
+          <text x="674" y="212" font-size="12" font-weight="700" fill="#047857" font-family="ui-monospace, monospace">$4.40 (-91.2% · 得分更高)</text>
+        </svg>
+        <div class="figure-note">来源：Counterpoint Research（2026-12-13）、Artificial Analysis（2026-12-11）。</div>
+      </div>
+
+      <h3>分赛道成熟度六阶段判断</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>细分赛道</th>
+              <th>当前所处阶段</th>
+              <th>关键规模化指标（本周验证）</th>
+              <th>单位经济模型与核心瓶颈</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>AI 半导体与液冷供给</strong></td>
+              <td><span class="tag tag-green">5. 规模化→成熟</span></td>
+              <td>博通 AI 单季 $22.3B(+245%)、TSMC 11 月 +63.5%、全球液冷破 $12B</td>
+              <td>高毛利强现金流；瓶颈在 CoWoS/先进制程、电网接入与国内先进光刻。</td>
+            </tr>
+            <tr>
+              <td><strong>AI Coding 与软件工程</strong></td>
+              <td><span class="tag tag-green">5. 大众普及</span></td>
+              <td>GPT-6.3 Astra Terminal-Bench 67.3% @ $4.40；Harness 精简令成本腰斩</td>
+              <td>ROI 最清晰（研发提效直接可量化）；瓶颈转向代码安全与供应链投毒防控。</td>
+            </tr>
+            <tr>
+              <td><strong>垂直高客单企业 Agent</strong></td>
+              <td><span class="tag tag-blue">4. 规模化部署</span></td>
+              <td>Rogo 达 $100M ARR（29/30 顶级投行）；Exa 达 $100M ARR</td>
+              <td>高毛利、高留存；证明“专有工作流 + 垂直数据”远比通用聊天框更易收割预算。</td>
+            </tr>
+            <tr>
+              <td><strong>通用大厂企业级 API</strong></td>
+              <td><span class="tag tag-amber">3. 早期商业化</span></td>
+              <td>OpenAI 11 月企业销售低于目标 42%（环比 +1%，消费端 +6%）</td>
+              <td>企业从 PoC 转向生产环境仍受数据合规、流程改造与内部 ROI 审计拖累。</td>
+            </tr>
+            <tr>
+              <td><strong>AI 消费级穿戴硬件</strong></td>
+              <td><span class="tag tag-amber">2. PMF 验证</span></td>
+              <td>Google 智能眼镜 $395 起、41g、9h 续航获 8.4/10；WRBY 股跌 10.98%</td>
+              <td>硬件形态首次跨过重量/续航门槛，但独立杀手级日常高频场景仍待放量检验。</td>
+            </tr>
+            <tr>
+              <td><strong>工业人形/具身机器人</strong></td>
+              <td><span class="tag tag-amber">2→3 商业化前夜</span></td>
+              <td>智元 Genie G2 1 周零驻场自部署；银河通用破 100 万自主工时</td>
+              <td>已跨过“演示阶段”进入封闭工厂产线实测；量产成本与泛化长尾仍是关键门槛。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 05. US & CHINA AI GIANTS ==================== -->
+    <section class="module" id="sec-05">
+      <div class="module-header">
+        <span class="module-num">05</span>
+        <h2>中美AI大厂动态</h2>
+        <span class="module-en">US &amp; CHINA AI GIANTS</span>
+      </div>
+
+      <div class="two-col">
+        <div class="col-panel">
+          <h3>美国大厂：效率优先、合规加码与分化</h3>
+          <ul>
+            <li><strong>OpenAI：</strong>12/11 发布 GPT-6.3 Astra 并正式退役 GPT-5/o3 与 Custom GPTs；12/9–10 ChatGPT Health 接入 Labcorp/Quest/Zocdoc；12/11 确认 2026 年无硬件发布（Fortune）；11 月企业销售低于目标 42%。</li>
+            <li><strong>Anthropic：</strong>披露内部 Model 7 安全盲区并推迟下一代预训练至 2027 年 1 月；RSI 论文评估 2028 年底 AECI &gt;300 概率达 69%；精简 Claude Code 系统提示词 &gt;80%；Dario Amodei 当选 TIME 年度人物（The Guardian）。</li>
+            <li><strong>Google DeepMind：</strong>推出 $395+ Gemini 4 Live 智能眼镜（Engadget 8.4/10）、Nano Banana 3（8K 分层 SVG）与 AlphaFold Kinome；精简 90% Agent 编排层；暂停与 Mercor 合作。</li>
+            <li><strong>Meta / Microsoft / AMD：</strong>Meta 将 Muse Ember 1.1 降价 30% 至 $0.07/$0.35 并取消 3 倍长上下文加价（The New Stack）；微软 Brad Smith 呼吁 2027H1 联邦 AI 安全法与云端 KYC（Microsoft Blog）；AMD 任命 Mark Papermaster 为总裁兼 CTO、Vamsi Boppana 任 AI 事业部 EVP（AMD Newsroom）。</li>
+            <li><strong>NVIDIA / Broadcom / Oracle / Tesla：</strong>NVDA 按期提交 10-Q（无重述）并警示走私罚款风险，黄仁勋基本年薪降至 $1 并出席国会闭门听证（SEC / SiliconANGLE）；博通 FY27 AI 指引升至 $125B；Oracle 财报延后确认至 12/14 盘后（Morningstar）；特斯拉—SpaceX 3.4 万亿美元合并告吹（LA Times）。</li>
+          </ul>
+        </div>
+
+        <div class="col-panel china">
+          <h3>中国大厂：算力破百万、一把手挂帅与资本提速</h3>
+          <ul>
+            <li><strong>华为昇腾：</strong>12/12 徐直军确认 2026 年昇腾出货破 100 万片、华为年营收破万亿人民币，计划 5 年实现 10 倍增长，并直指先进制程与供给瓶颈。</li>
+            <li><strong>阿里巴巴：</strong>灵骏真武 M890 扩展至中卫可用区，形成 10 万卡单集群；12/9 成立<strong>企业 AI 事业部</strong>，整合 Qwen 办公、钉钉、Qoder 与羚羊，由陈宇森统筹（财新）。</li>
+            <li><strong>字节跳动：</strong>12/8 启动 2021 年以来最大规模组织调整，CEO <strong>梁汝波亲自直管 Seed 模型</strong>，凸显底层模型被提至最高战略优先级（联合早报）。</li>
+            <li><strong>MiniMax &amp; 智谱：</strong>MiniMax 12/7 纳入恒生国企指数、开源 MFlashKV、M4 在信通院方升评测居国产第一（总榜第 10，61.5 分）、12/11 开启 MIM 内测，股价周涨 +46.46%（南向资金 291.8 亿港元居首）；智谱周涨 +15.11%。</li>
+            <li><strong>DeepSeek / 月之暗面 / 腾讯：</strong>路透（12/10）称 DeepSeek 筹备上交所科创板 IPO、目标估值 2,500 亿美元（未获官方确认，联合早报）；Kimi 筹备国产芯片 Flash 模型并完成 128 卡昇腾 950 LoRA（观察者网）；腾讯发布 Hy3D PolyGen 3.0。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>中美结构对比：</strong>美国大厂已进入“超大规模定制芯片 + 极低单任务成本 + 联邦安全合规”阶段，核心矛盾在资本开支回报与企业级交付速度；中国大厂在国产算力跨过百万片门槛后，正通过 CEO 直管基础模型、企业级套件整合与工业具身落地抢跑应用闭环，但在最先进光刻制程与高端 HBM 产能上仍存在代际约束。
+      </div>
+    </section>
+
+    <!-- ==================== 06. EMERGING AI COMPANIES ==================== -->
+    <section class="module" id="sec-06">
+      <div class="module-header">
+        <span class="module-num">06</span>
+        <h2>新兴AI公司追踪</h2>
+        <span class="module-en">EMERGING AI COMPANIES</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>公司</th>
+              <th>国家</th>
+              <th>核心技术与产品</th>
+              <th>融资 / 并购与估值</th>
+              <th>商业化进展</th>
+              <th>主要竞争对手</th>
+              <th>值得关注的原因</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Exa</strong></td>
+              <td>美国</td>
+              <td>面向 AI Agent 的神经搜索引擎与语义索引基础设施</td>
+              <td>融资 <strong>$500M</strong> · 估值 <strong>$7.0B</strong></td>
+              <td>ARR 突破 <strong>$100M</strong></td>
+              <td>Perplexity API、Google Search、Tavily</td>
+              <td>Agent 时代的底层“信息检索管道”，非简单套壳，具备极高粘性与基础设施定价权。</td>
+            </tr>
+            <tr>
+              <td><strong>Rogo</strong></td>
+              <td>美国</td>
+              <td>投行与金融机构的垂直 AI 投研与交易执行 Agent</td>
+              <td>融资 <strong>$400M</strong> · 估值 <strong>$3.75B</strong></td>
+              <td>ARR 突破 <strong>$100M</strong>，覆盖 29/30 全球顶级投行</td>
+              <td>Hebbia、Bloomberg AI、Harvey（法律）</td>
+              <td>验证高合规、高客单金融场景的强变现能力，穿透壁垒在于投行私有流程嵌入。</td>
+            </tr>
+            <tr>
+              <td><strong>Setpoint</strong></td>
+              <td>美国</td>
+              <td>资产支持信贷与资本市场基础设施 AI 自动化平台</td>
+              <td>融资 <strong>$330M</strong></td>
+              <td>服务头部私募信贷与金融机构</td>
+              <td>传统信贷中后台软件</td>
+              <td>切入万亿级私募信贷中后台结算与风控，属于高门槛交易型 AI 软件。</td>
+            </tr>
+            <tr>
+              <td><strong>ZaiNar</strong></td>
+              <td>美国</td>
+              <td>基于 5G 射频信号的物理空间 3D 实时感知网络</td>
+              <td>融资 <strong>$190M</strong> · 估值 <strong>$3.5B</strong></td>
+              <td>签约及 MOU 订单超 <strong>$5B</strong></td>
+              <td>激光雷达方案、传统室内定位</td>
+              <td>无需昂贵专用光学传感器即可提供厘米级物理空间感知，补齐 L0/L7 物理 AI 底座。</td>
+            </tr>
+            <tr>
+              <td><strong>Mecka</strong></td>
+              <td>美国</td>
+              <td>面向具身智能训练的高精度触觉数据采集手套与数据集</td>
+              <td>融资 <strong>$126M</strong> · 估值 <strong>$1.4B</strong></td>
+              <td>ARR 突破 <strong>$100M</strong></td>
+              <td>物理仿真数据商、遥操作硬件商</td>
+              <td>用“真实人类触觉数据卖水”率先在具身智能赛道跑出 $100M ARR 现金流。</td>
+            </tr>
+            <tr>
+              <td><strong>Zenity</strong></td>
+              <td>以色列/美</td>
+              <td>企业级 AI Agent 与无代码工作流运行期安全治理</td>
+              <td>被 <strong>F5 以 $700M 收购</strong></td>
+              <td>大量财富 500 强企业客户</td>
+              <td>Palo Alto、CrowdStrike AI 模块</td>
+              <td>在 MCP 百漏洞与 AI 蠕虫爆发同周完成 7 亿美元退出，确立 Agent 安全独立赛道估值锚。</td>
+            </tr>
+            <tr>
+              <td><strong>Latent Labs</strong></td>
+              <td>英国</td>
+              <td>可编程生成式蛋白质设计基础模型</td>
+              <td>与 <strong>AbbVie</strong> 达成重磅研发合作</td>
+              <td>进入一线跨国药企真实管线</td>
+              <td>Isomorphic Labs、Generate:Biomedicines</td>
+              <td>前 DeepMind 核心团队班底，标志着 AI for Science 从学术发论文走向药企里程碑付款。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 07. AI APPLICATIONS ==================== -->
+    <section class="module" id="sec-07">
+      <div class="module-header">
+        <span class="module-num">07</span>
+        <h2>AI应用场景与商业模式</h2>
+        <span class="module-en">AI APPLICATIONS</span>
+      </div>
+
+      <ul>
+        <li><strong>AI Coding 与软件工程：</strong>GPT-6.3 Astra 的 24h+ 持久化运行与 $4.40 单任务成本使“过夜自主修 Bug / 重构”具备规模经济；GitHub Copilot 将于 12/14 退役 6 款旧模型，加速向新推理模型收敛。</li>
+        <li><strong>AI 金融与投研：</strong>Rogo（$100M ARR、29/30 顶级投行）与 Setpoint（$330M 融资）证明金融中后台与投研已是除编程外变现效率最高的垂直场景。</li>
+        <li><strong>AI 医疗与生命科学：</strong>消费端 ChatGPT Health 接入 Labcorp、Quest、Zocdoc 实现化验单与挂号闭环；研发端 AlphaFold Kinome 与 Latent Labs × AbbVie 推动激酶与蛋白设计进入实操。</li>
+        <li><strong>AI 创意与内容生成：</strong>Google Nano Banana 3（8K 分层 SVG）与 Midjourney V9 贴身竞争，腾讯 Hy3D PolyGen 3.0 将 4K 3D 拓扑生成压至 15 秒；传统龙头 Adobe Q4 AI 优先收入虽翻三倍至 &gt;$450M，但总 ARR 放缓至 9.5%，暴露“增量难以弥补存量定价权流失”的困境。</li>
+        <li><strong>AI 办公与企业自动化：</strong>阿里整合钉钉/Qwen/Qoder 成立企业 AI 事业部；但 OpenAI 11 月企业销售低于目标 42%，说明企业采购更看重与现有 OA/ERP 权限体系的深度绑定。</li>
+        <li><strong>具身智能与终端硬件：</strong>工业侧智元 Genie G2 在领益智造 1 周零驻场自部署、银河通用破百万工时，商业模式向“按工时/产线节拍计费”演进；消费侧 Google $395 智能眼镜以 41g/9h 续航打开轻量穿戴窗口，而传统眼镜商 Warby Parker 股价反跌 10.98%（市场担忧硬件毛利分成与代工化）。</li>
+        <li><strong>国际区域落地：</strong>日本 Sakana AI 与日立达成产业联盟；韩国 Naver 投入 1 万亿韩元建设 AI 物流；欧洲 Aleph Alpha 联合 Opper 推出合规主权 API。</li>
+      </ul>
+    </section>
+
+    <!-- ==================== 08. CAPITAL & INVESTMENT ==================== -->
+    <section class="module" id="sec-08">
+      <div class="module-header">
+        <span class="module-num">08</span>
+        <h2>资本市场与投融资</h2>
+        <span class="module-en">CAPITAL &amp; INVESTMENT</span>
+      </div>
+
+      <!-- SVG 3: Weekly Key Equity Movers -->
+      <div class="figure-block">
+        <div class="figure-title">图 3｜本周全球 AI 核心标的涨跌幅分化（2026 年 12 月 7 日—12 月 13 日）</div>
+        <div class="figure-sub">高利率环境下资金剧烈轮动：国产大模型港股与美股 ASIC/EDA 领涨，高杠杆/失速软件与合并告吹标的承压</div>
+        <svg viewBox="0 0 980 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="本周全球AI核心标的涨跌幅图">
+          <rect width="980" height="230" fill="#FFFFFF" rx="4" />
+          <line x1="360" y1="20" x2="360" y2="210" stroke="#0F172A" stroke-width="1.5" />
+          <text x="360" y="14" text-anchor="middle" font-size="10.5" fill="#64748B" font-family="ui-monospace, monospace">0%</text>
+
+          <text x="20" y="42" font-size="12" font-weight="600" fill="#0F172A">MiniMax (HK)</text>
+          <rect x="360" y="29" width="465" height="18" rx="2" fill="#047857" />
+          <text x="833" y="42" font-size="12" font-weight="700" fill="#047857" font-family="ui-monospace, monospace">+46.46% (周)</text>
+
+          <text x="20" y="72" font-size="12" font-weight="600" fill="#0F172A">智谱 AI (HK)</text>
+          <rect x="360" y="59" width="151" height="18" rx="2" fill="#047857" />
+          <text x="519" y="72" font-size="12" font-weight="700" fill="#047857" font-family="ui-monospace, monospace">+15.11% (周)</text>
+
+          <text x="20" y="102" font-size="12" font-weight="600" fill="#0F172A">Synopsys (SNPS)</text>
+          <rect x="360" y="89" width="89" height="18" rx="2" fill="#1D4ED8" />
+          <text x="457" y="102" font-size="12" font-weight="700" fill="#1D4ED8" font-family="ui-monospace, monospace">+8.90% (财报日)</text>
+
+          <text x="20" y="132" font-size="12" font-weight="600" fill="#0F172A">Broadcom (AVGO)</text>
+          <rect x="360" y="119" width="87" height="18" rx="2" fill="#1D4ED8" />
+          <text x="455" y="132" font-size="12" font-weight="700" fill="#1D4ED8" font-family="ui-monospace, monospace">+8.72% (12/11)</text>
+
+          <text x="20" y="162" font-size="12" font-weight="600" fill="#0F172A">NVIDIA (NVDA)</text>
+          <rect x="310" y="149" width="50" height="18" rx="2" fill="#B91C1C" />
+          <text x="220" y="162" font-size="12" font-weight="700" fill="#B91C1C" font-family="ui-monospace, monospace">&gt;-5.0% (12/10)</text>
+
+          <text x="20" y="192" font-size="12" font-weight="600" fill="#0F172A">Tesla (TSLA)</text>
+          <rect x="260" y="179" width="100" height="18" rx="2" fill="#B91C1C" />
+          <text x="155" y="192" font-size="12" font-weight="700" fill="#B91C1C" font-family="ui-monospace, monospace">-10.0% (12/7)</text>
+
+          <text x="20" y="218" font-size="12" font-weight="600" fill="#0F172A">Warby Parker (WRBY)</text>
+          <rect x="250" y="205" width="110" height="18" rx="2" fill="#991B1B" />
+          <text x="135" y="218" font-size="12" font-weight="700" fill="#991B1B" font-family="ui-monospace, monospace">-10.98% (12/10)</text>
+        </svg>
+        <div class="figure-note">注：标注各自核心事件触发日/周度区间表现，不混用口径；Adobe（ADBE）财报后收跌约 2%（盘前一度 -5%）至 ~$204。</div>
+      </div>
+
+      <ul>
+        <li><strong>一级市场：</strong>本周出现“$100M ARR 俱乐部”高估值扎堆——Exa（$500M @ $7B）、Rogo（$400M @ $3.75B）、Mecka（$126M @ $1.4B）均以实打实的 $100M ARR 拿到 14x–70x PSR 定价，显示顶级美元基金在高利率下全面向“可验证现金流 + 基础设施/垂直垄断”集中。</li>
+        <li><strong>并购与 IPO：</strong>三星 $14.5B 全现金并购 Modexus、F5 $700M 收购 Zenity 成为本周两大现金并购标杆；GoodVision AI（Nasdaq: GVAI）登陆美股；路透曝 DeepSeek 筹备科创板 IPO（目标 $250B，待官方证实）；软银因 Megaspeed 关联风波剥离 SkyVault。</li>
+        <li><strong>信用市场警报：</strong>甲骨文年内股价跌去 50% 至 $97.18，5 年期 CDS 升至逼近 400 bps（前值 384.87 bps），债券市场正在对高资本开支云厂商征收显著的信用利差。</li>
+      </ul>
+    </section>
+
+    <!-- ==================== 09. AI INDUSTRY DEBATE ==================== -->
+    <section class="module" id="sec-09">
+      <div class="module-header">
+        <span class="module-num">09</span>
+        <h2>本周产业核心辩论</h2>
+        <span class="module-en">AI INDUSTRY DEBATE</span>
+      </div>
+
+      <ul>
+        <li><strong>辩论 1：通用 GPU vs. 定制 ASIC 的推理主导权。</strong>博通 FY27 AI 指引跃升至 $125B 与 Tomahawk 7 放量，使“推理侧全面转向 ASIC”声浪大涨；但反对观点指出，GPT-6.3 Astra、MFlashKV 与级联 RL 等新范式迭代极快，通用 GPU 的软件生态（CUDA）与架构灵活性在训练及探索期仍不可替代。<em>判断：2027 年将是“训练靠 GPU、超大规模稳态推理靠 ASIC”的双轨共存格局。</em></li>
+        <li><strong>辩论 2：Agent 框架（Harness）是否正在消亡？</strong>Anthropic 砍掉 80% 系统提示词、Google 砍掉 90% 编排层且成本减半，引发“薄封装 Agent 创业公司归零”讨论。<em>判断：纯提示词编排层确实加速贬值，但权限隔离、运行期安全审计（如 Zenity）与行业专有数据接入（如 Rogo/Exa）的壁垒反而在抬高。</em></li>
+        <li><strong>辩论 3：AI 安全是“刹车”还是“护城河”？</strong>Anthropic 主动推迟下一代预训练与微软呼吁云端 KYC 引发“过度监管拖慢创新”争议。随着“AI Hulud”蠕虫和马里兰州紧急状态发生，安全已从伦理辩论转为真实的国家基础设施防线。</li>
+      </ul>
+    </section>
+
+    <!-- ==================== 10. REGULATION & GEOPOLITICS ==================== -->
+    <section class="module" id="sec-10">
+      <div class="module-header">
+        <span class="module-num">10</span>
+        <h2>监管、安全与地缘政治</h2>
+        <span class="module-en">REGULATION &amp; GEOPOLITICS</span>
+      </div>
+
+      <ul>
+        <li><strong>欧盟严格责任落地（12/9）：</strong>《修订后产品责任指令（2024/2853）》正式生效，首次将软件、AI 模型与自主更新纳入产品定义，实行无上限严格责任并在技术黑箱情形下触发举证责任倒置，全球出海欧洲的 AI 软硬件企业合规与保险成本将显著上升。</li>
+        <li><strong>美国芯片走私执法与国会博弈（12/8–10）：</strong>美司法部 12/8 就 Megaspeed 走私案起诉 3 人；黄仁勋 12/10 出席众议院情报委员会闭门听证会并承诺加强反走私追溯；同日美众议院以 197–224 否决捆绑 FISA 的 FY2027 NDAA 程序性规则，相关涉华科技条款延后重投。</li>
+        <li><strong>版权诉讼升级（12/8）：</strong>美国联邦第二巡回上诉法院重启新闻出版商依据 DMCA §1202 对 OpenAI 的上诉，模型训练数据版权敞口延续。</li>
+        <li><strong>AI 网络安全实战化（12/7–10）：</strong>“AI Hulud”自动化蠕虫 44 分钟污染 345–400 个 GitHub 仓库；Pluto Security 披露 100+ 氛围编程 MCP 服务器高危漏洞；马里兰州宣布全美首个因 AI 网络攻击触发的州级紧急状态。</li>
+      </ul>
+    </section>
+
+    <!-- ==================== 11. WEEKLY AI DASHBOARD ==================== -->
+    <section class="module" id="sec-11">
+      <div class="module-header">
+        <span class="module-num">11</span>
+        <h2>周度 AI 核心指标仪表盘</h2>
+        <span class="module-en">WEEKLY AI DASHBOARD</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>维度</th>
+              <th>指标名称</th>
+              <th>最新披露数值</th>
+              <th>变动 / 对比基准</th>
+              <th>披露日期与来源</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>宏观利率</td>
+              <td>美国联邦基金利率目标区间</td>
+              <td class="num">4.00%–4.25%</td>
+              <td class="down">+25 bps（2027 点阵图 4.6%）</td>
+              <td>2026-12-09 · Federal Reserve</td>
+            </tr>
+            <tr>
+              <td>上游代工</td>
+              <td>台积电（TSMC）11 月合并营收</td>
+              <td class="num">NT$561.907B</td>
+              <td class="up">+63.5% YoY / -4.3% MoM</td>
+              <td>2026-12-10 · TSMC IR</td>
+            </tr>
+            <tr>
+              <td>定制芯片</td>
+              <td>博通 FY26 Q4 AI 半导体收入</td>
+              <td class="num">$22.3B</td>
+              <td class="up">+245% YoY（超指引 $21.7B）</td>
+              <td>2026-12-09 · Broadcom IR</td>
+            </tr>
+            <tr>
+              <td>EDA 需求</td>
+              <td>新思科技（SNPS）积压订单</td>
+              <td class="num">$14.0B</td>
+              <td class="up">环比 +$3.0B（历史新高）</td>
+              <td>2026-12-08 · Synopsys IR</td>
+            </tr>
+            <tr>
+              <td>存储格局</td>
+              <td>Q3 2026 全球 HBM 营收份额</td>
+              <td class="num">SKH 44% / 三星 35% / 美光 21%</td>
+              <td class="up">三星 +12pt / SKH -12pt YoY</td>
+              <td>2026-12-13 · Counterpoint</td>
+            </tr>
+            <tr>
+              <td>液冷设施</td>
+              <td>全球数据中心液冷市场规模</td>
+              <td class="num">&gt;$12B (2026E)</td>
+              <td class="up">2030E 逼近 $30B</td>
+              <td>2026-12-08 · Dell'Oro</td>
+            </tr>
+            <tr>
+              <td>模型成本</td>
+              <td>GPT-6.3 Astra 单任务成本（AA）</td>
+              <td class="num">$6.13</td>
+              <td class="up">较 Claude Fable 5.2 降 -76.9%</td>
+              <td>2026-12-11 · Artificial Analysis</td>
+            </tr>
+            <tr>
+              <td>国产算力</td>
+              <td>华为昇腾 2026 年芯片出货量</td>
+              <td class="num">&gt;1,000,000 片</td>
+              <td class="up">首次跨过百万片年度门槛</td>
+              <td>2026-12-12 · 华为公开讲话</td>
+            </tr>
+            <tr>
+              <td>国内产能</td>
+              <td>中国地方智算中心（AIDC）机架利用率</td>
+              <td class="num">71.4%</td>
+              <td class="down">官方警示局部过剩风险</td>
+              <td>2026-12 · 行业通报</td>
+            </tr>
+            <tr>
+              <td>信用风险</td>
+              <td>Oracle 5 年期信用违约互换（CDS）</td>
+              <td class="num">~400 bps</td>
+              <td class="down">较前值 384.87 bps 走阔</td>
+              <td>2026-12-11 · Morningstar</td>
+            </tr>
+            <tr>
+              <td>传统 SaaS</td>
+              <td>Adobe FY26 Q4 总 ARR 增速</td>
+              <td class="num">+9.5% YoY ($28.10B)</td>
+              <td class="down">低于 10.2% 目标；FY27 指引 +5.1%</td>
+              <td>2026-12-09 · Adobe IR</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== 12. OUTLOOK & HYPOTHESIS TRACKING ==================== -->
+    <section class="module" id="sec-12">
+      <div class="module-header">
+        <span class="module-num">12</span>
+        <h2>下周前瞻与长期假设追踪</h2>
+        <span class="module-en">OUTLOOK &amp; HYPOTHESIS TRACKING</span>
+      </div>
+
+      <h3>下周重点关注日程（2026 年 12 月 14 日—12 月 20 日）</h3>
+      <ul>
+        <li><strong>12 月 14 日（周一）：</strong>Oracle（ORCL）盘后公布 FY27 Q2 财报（市场一致预期营收 $21.31B / +33%，OCI $9.08B / +122%，重点盯自由现金流与融资表态）；GitHub Copilot 正式退役 6 款旧模型。</li>
+        <li><strong>12 月 15 日（周二）：</strong>多家大模型厂商 API 调价生效，OpenAI 旧版微调服务下线。</li>
+        <li><strong>12 月 16 日（周三）：</strong>ICLR 2027 评审动态；捷普科技（Jabil）财报（检验 AI 服务器组装与液冷机柜订单）。</li>
+        <li><strong>12 月 17 日（周四）：</strong><strong>美光科技（Micron）FY27 Q1 财报</strong>（核心检验 $61.5B 指引与 HBM4 毛利弹性）；埃森哲（Accenture）财报（检验全球 500 强企业级 AI 咨询与生产部署转化率）。</li>
+        <li><strong>12 月 18 日（周五）及本周内：</strong>《时代》年度人物纸质刊发行；关注美国众议院 FY2027 NDAA 重新投票进展。</li>
+      </ul>
+
+      <h3>跨期长期核心假设追踪矩阵（H-01 — H-06）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>长期产业假设</th>
+              <th>本期验证状态</th>
+              <th>本周关键证据与修正说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num"><strong>H-01</strong></td>
+              <td>AI 资本开支由“盲目囤卡”转向“现金流与 ROI 约束”</td>
+              <td><span class="tag tag-green">强强化</span></td>
+              <td>美联储加息至 4.00–4.25% + OCI CDS 逼近 400 bps，资本市场奖赏博通高现金流、惩罚举债扩张。</td>
+            </tr>
+            <tr>
+              <td class="num"><strong>H-02</strong></td>
+              <td>定制 ASIC 在推理侧持续蚕食通用 GPU 增量份额</td>
+              <td><span class="tag tag-green">强强化</span></td>
+              <td>博通上调 FY27 AI 指引至 $125B，AI 单季同比 +245%，Tomahawk 7 放量。</td>
+            </tr>
+            <tr>
+              <td class="num"><strong>H-03</strong></td>
+              <td>单位推理成本持续按年降幅 &gt;70%，解锁长时自主 Agent</td>
+              <td><span class="tag tag-green">强强化</span></td>
+              <td>GPT-6.3 Astra 单任务成本降 77%–91%，Meta 降价 30%，Harness 精简直接腰斩调用开销。</td>
+            </tr>
+            <tr>
+              <td class="num"><strong>H-04</strong></td>
+              <td>传统 SaaS 龙头能靠 AI 增值模块重回双位数高增长</td>
+              <td><span class="tag tag-red">证伪/承压</span></td>
+              <td>Adobe AI 优先收入虽增 3 倍至 &gt;$450M，但总 ARR 放缓至 9.5%，FY27 指引仅 +5.1%。</td>
+            </tr>
+            <tr>
+              <td class="num"><strong>H-05</strong></td>
+              <td>中国国产算力跨过百万片级商用门槛并形成模型闭环</td>
+              <td><span class="tag tag-green">验证推进</span></td>
+              <td>华为昇腾破百万片、阿里 10 万卡单集群、Kimi 适配昇腾 950，但先进制程与 71.4% 地方利用率仍存结构性瓶颈。</td>
+            </tr>
+            <tr>
+              <td class="num"><strong>H-06</strong></td>
+              <td>AI 安全与法律责任成为 2027 年企业大规模上线的硬前置门槛</td>
+              <td><span class="tag tag-green">强强化</span></td>
+              <td>欧盟无过错产品责任指令生效、Model 7 预训练延期、MCP 百漏洞与 F5 $700M 收购 Zenity 同周共振。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER & VERIFIED SOURCES ===== -->
+  <footer>
+    <div class="container">
+      <strong>主要一手信源清单（第 2 期 · 2026-12-07 至 2026-12-13）</strong>
+      <ol class="source-list">
+        <li>Federal Reserve — FOMC Statement &amp; Summary of Economic Projections (Dec 9, 2026)</li>
+        <li>Broadcom IR — Q4 &amp; FY2026 Financial Results (Dec 9, 2026)</li>
+        <li>Synopsys IR — Q4 &amp; FY2026 Financial Results (Dec 8, 2026)</li>
+        <li>Adobe IR — Q4 &amp; FY2026 Earnings Release (Dec 9, 2026)</li>
+        <li>SEC EDGAR — NVIDIA FY27 Q3 Form 10-Q (Dec 9, 2026) &amp; SiliconANGLE Congressional Hearing</li>
+        <li>TSMC IR — November 2026 Revenue Report (Dec 10, 2026)</li>
+        <li>Morningstar — Oracle Earnings &amp; CDS Financing Watch (Dec 2026)</li>
+        <li>Casrai / Dell'Oro — Samsung $14.5B Modexus Buyout &amp; 2030 Liquid Cooling Forecast</li>
+        <li>Chosun Ilbo / Counterpoint Research — Q3 2026 Global HBM Revenue Share (Dec 13, 2026)</li>
+        <li>LA Times — Tesla &amp; SpaceX Call Off Merger Talks (Dec 7, 2026)</li>
+        <li>OpenAI / Artificial Analysis / TechCrunch / Fortune — GPT-6.3 Astra, Sales &amp; Hardware Updates</li>
+        <li>Anthropic Risk Report / The Guardian / The New Stack — Model 7, TIME &amp; Agent Harness Stripping</li>
+        <li>Google Blog / DeepMind / Engadget — Nano Banana 3, AlphaFold Kinome &amp; Intelligent Eyewear</li>
+        <li>Microsoft Blog / AMD Newsroom / The New Stack — AI Safety KYC, AMD Reorg &amp; Meta Muse Ember 1.1</li>
+        <li>联合早报 / 财新 / 观察者网 / TechFlow — 华为昇腾、阿里、字节、MiniMax、DeepSeek、Kimi</li>
+        <li>Air Security / DWT / AA — AI Hulud 蠕虫、欧盟产品责任指令 2024/2853 与美众议院 NDAA 投票</li>
+      </ol>
+      <p style="margin-top: 18px;">免责声明：本报告仅供产业研究与信息参考，不构成任何证券投资建议；未获官方证实的媒体报道与第三方估算均已在正文明确标注。</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Audio playback speed controls
+      const audio = document.getElementById('weeklyAudio');
+      const speedBtns = document.querySelectorAll('.speed-btn');
+      if (audio && speedBtns.length) {
+        speedBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const rate = parseFloat(btn.getAttribute('data-rate')) || 1;
+            audio.playbackRate = rate;
+            speedBtns.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+          });
+        });
+      }
+
+      // 2. Progressive enhancement: auto-load ./issues.json when hosted on GitHub Pages
+      const CURRENT_FILE = 'AI_Industry_Weekly_2026-12-14.html';
+      fetch('./issues.json', { cache: 'no-store' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!Array.isArray(data) || !data.length) return;
+          const items = data.map(function (entry, idx) {
+            if (typeof entry === 'string') {
+              const dateMatch = entry.match(/(\d{4}-\d{2}-\d{2})/);
+              return {
+                file: entry,
+                date: dateMatch ? dateMatch[1] : entry,
+                label: '第 ' + (data.length - idx) + ' 期'
+              };
+            }
+            return {
+              file: entry.file || entry.filename || '',
+              date: entry.date || '',
+              label: entry.label || (entry.issue ? ('第 ' + entry.issue + ' 期') : entry.date)
+            };
+          }).filter(function (x) { return x.file; });
+
+          if (!items.length) return;
+          const pillsEl = document.getElementById('issuePills');
+          const pagerEl = document.getElementById('issuePager');
+          if (!pillsEl || !pagerEl) return;
+
+          pillsEl.innerHTML = items.map(function (item) {
+            const isCurrent = item.file === CURRENT_FILE;
+            return '<a class="issue-pill' + (isCurrent ? ' active' : '') + '" href="./' + item.file + '"' +
+              (isCurrent ? ' aria-current="page"' : '') + '>' +
+              '<span>' + item.label + (isCurrent ? '（本期）' : '') + '</span>' +
+              '<span class="pill-date">' + item.date + '</span></a>';
+          }).join('');
+
+          const curIdx = items.findIndex(function (x) { return x.file === CURRENT_FILE; });
+          if (curIdx !== -1) {
+            const prevItem = items[curIdx + 1];
+            const nextItem = items[curIdx - 1];
+            const prevHtml = prevItem
+              ? '<a href="./' + prevItem.file + '">← 上一期（' + prevItem.date + '）</a>'
+              : '<span class="disabled">← 已是首期</span>';
+            const nextHtml = nextItem
+              ? '<a href="./' + nextItem.file + '">下一期（' + nextItem.date + '）→</a>'
+              : '<span class="disabled">下一期（待发）→</span>';
+            pagerEl.innerHTML = prevHtml + '<span class="issue-pager-sep">|</span>' + nextHtml;
+          }
+        })
+        .catch(function () {
+          // Local file:// or no issues.json present: keep static fallback links silently
+        });
+    })();
+  </script>
+</body>
+</html>
