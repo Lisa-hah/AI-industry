@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球AI产业发展与商业化追踪周报｜第 3 期（2026-12-21）</title>
+  <style>
+    :root {
+      --paper: #FFFFFF;
+      --band: #F3F6FA;
+      --ink: #0F172A;
+      --ink2: #334155;
+      --mute: #475569;
+      --hair: #CBD5E1;
+      --hair-soft: #E2E8F0;
+      --accent: #1D4ED8;
+      --accent-text: #1E3A8A;
+      --accent-2: #047857;
+      --accent-2-text: #065F46;
+      --risk: #B91C1C;
+      --risk-text: #991B1B;
+      --amber-text: #92400E;
+      --pad-x: clamp(20px, 6vw, 88px);
+      --font-sans: 'Plus Jakarta Sans', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0 var(--pad-x) 84px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+    a:hover { color: var(--accent); }
+    .mono { font-family: var(--font-mono); }
+    .num { font-family: var(--font-mono); white-space: nowrap; }
+
+    .issue-nav {
+      margin-inline: calc(-1 * var(--pad-x));
+      padding: 11px var(--pad-x);
+      background: var(--band);
+      border-bottom: 1px solid var(--hair);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .issue-nav-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .issue-nav-label { font-weight: 700; color: var(--ink); margin-right: 4px; }
+    .issue-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .issue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border: 1px solid var(--hair);
+      background: var(--paper);
+      color: var(--ink2);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .issue-pill:hover { border-color: var(--accent-text); color: var(--accent-text); text-decoration: none; }
+    .issue-pill.active { background: var(--accent-text); border-color: var(--accent-text); color: #FFFFFF; font-weight: 600; }
+    .issue-pager { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+    .issue-pager a { text-decoration: none; font-weight: 600; }
+    .issue-pager a:hover { text-decoration: underline; }
+    .issue-pager .disabled { color: var(--mute); }
+
+    .audio-bar { margin-inline: calc(-1 * var(--pad-x)); padding: 16px var(--pad-x); background: var(--paper); border-bottom: 1px solid var(--hair-soft); }
+    .audio-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 18px; margin-bottom: 10px; }
+    .audio-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .audio-meta { font-size: 13px; color: var(--mute); }
+    .audio-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .audio-row audio { flex: 1 1 380px; min-width: 240px; height: 38px; }
+    .audio-speed-group { display: flex; align-items: center; gap: 4px; }
+    .speed-btn { font-family: var(--font-mono); font-size: 12px; padding: 4px 8px; border: 1px solid var(--hair); background: var(--paper); color: var(--ink2); cursor: pointer; }
+    .speed-btn.active { background: var(--ink); border-color: var(--ink); color: #FFFFFF; }
+    .audio-hint { font-family: var(--font-mono); font-size: 12px; color: var(--mute); }
+    .audio-script { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--hair); }
+    .audio-script summary { cursor: pointer; font-size: 13.5px; font-weight: 700; color: var(--accent-text); list-style: none; }
+    .audio-script summary::-webkit-details-marker { display: none; }
+    .audio-script summary::before { content: "▸ "; display: inline-block; }
+    .audio-script[open] summary::before { content: "▾ "; }
+    .audio-script-body { margin-top: 12px; padding-left: 16px; border-left: 3px solid var(--accent-text); max-width: 78ch; font-size: 14.5px; line-height: 1.85; color: var(--ink2); }
+    .audio-script-body h4 { margin: 16px 0 6px; font-size: 14.5px; color: var(--ink); }
+    .audio-script-body h4:first-child { margin-top: 0; }
+    .audio-script-body p { margin: 0 0 10px; }
+
+    .hero { padding: 34px 0 24px; border-bottom: 2px solid var(--ink); }
+    .hero h1 { margin: 0 0 12px; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.18; letter-spacing: -0.02em; text-wrap: pretty; color: var(--ink); }
+    .hero-deck { margin: 0 0 18px; font-size: 16.5px; color: var(--ink2); max-width: 72ch; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 26px; padding-top: 12px; border-top: 1px solid var(--hair-soft); font-size: 13px; color: var(--mute); }
+    .hero-meta strong { color: var(--ink); }
+
+    .sec-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin-inline: calc(-1 * var(--pad-x));
+      padding: 0 var(--pad-x);
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--hair-soft);
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+      scrollbar-width: none;
+    }
+    .sec-nav::-webkit-scrollbar { display: none; }
+    .sec-nav a { flex: 0 0 auto; padding: 11px 10px; font-size: 13px; font-weight: 600; color: var(--ink2); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .sec-nav a:hover { color: var(--accent-text); border-bottom-color: var(--accent-text); }
+
+    .kpi-band {
+      margin-inline: calc(-1 * var(--pad-x));
+      padding: 20px var(--pad-x);
+      background: var(--band);
+      border-bottom: 1px solid var(--hair);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .kpi-col { border-left: 2px solid var(--accent-text); padding-left: 14px; }
+    .kpi-col.up-col { border-left-color: var(--accent-2-text); }
+    .kpi-col.risk-col { border-left-color: var(--risk-text); }
+    .kpi-label { font-size: 12.5px; color: var(--mute); margin-bottom: 4px; }
+    .kpi-val { font-family: var(--font-mono); font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; color: var(--ink); line-height: 1.2; }
+    .kpi-sub { font-size: 12.5px; margin-top: 4px; font-weight: 500; color: var(--ink2); }
+    .up { color: var(--accent-2-text); font-weight: 600; }
+    .down { color: var(--risk-text); font-weight: 600; }
+    .warn { color: var(--amber-text); font-weight: 600; }
+
+    section.sec { padding: 52px 0 36px; border-bottom: 1px solid var(--hair-soft); }
+    section.sec:last-of-type { border-bottom: none; }
+    h2 { margin: 0 0 18px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.26; letter-spacing: -0.015em; text-wrap: pretty; color: var(--ink); padding-bottom: 10px; border-bottom: 1.5px solid var(--ink); }
+    h3 { margin: 26px 0 10px; font-size: 17px; font-weight: 700; color: var(--ink); }
+    p { margin: 0 0 13px; color: var(--ink2); max-width: 74ch; }
+    ul, ol { margin: 0 0 16px; padding-left: 20px; color: var(--ink2); max-width: 76ch; }
+    li { margin-bottom: 8px; }
+    li strong { color: var(--ink); }
+
+    .verdict-note { padding: 12px 0 12px 16px; border-left: 3px solid var(--accent-text); margin: 16px 0 22px; max-width: 76ch; color: var(--ink); font-size: 15px; }
+    .insight-list { list-style: none; padding: 0; margin: 0; max-width: none; }
+    .insight-row { padding: 16px 0; border-bottom: 1px solid var(--hair-soft); display: grid; grid-template-columns: minmax(220px, 1.05fr) 1.55fr; gap: 14px 28px; }
+    .insight-row:last-child { border-bottom: none; }
+    .insight-title { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+    .insight-cat { display: inline-block; font-size: 12px; font-weight: 700; color: var(--accent-text); margin-bottom: 4px; }
+    .insight-cat.risk { color: var(--risk-text); }
+    .insight-cat.up-c { color: var(--accent-2-text); }
+    .insight-body { font-size: 14.5px; color: var(--ink2); }
+    .insight-body p { max-width: none; margin-bottom: 6px; }
+    .insight-body p:last-child { margin-bottom: 0; }
+
+    .two-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin: 16px 0; }
+    .col-block { padding-top: 12px; border-top: 2px solid var(--accent-text); }
+    .col-block.china { border-top-color: var(--risk-text); }
+    .col-block ul { max-width: none; }
+
+    .timeline { list-style: none; padding: 14px 0 0; margin: 16px 0; max-width: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; border-top: 1.5px solid var(--ink); }
+    .timeline li { margin: 0; font-size: 13px; line-height: 1.55; border-right: 1px solid var(--hair-soft); padding-right: 10px; }
+    .timeline li:last-child { border-right: none; padding-right: 0; }
+    .tl-date { display: block; font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--accent-text); margin-bottom: 4px; }
+
+    .table-wrap { overflow-x: auto; margin: 16px 0 24px; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+    th { padding: 10px 10px; border-bottom: 1px solid var(--ink); color: var(--ink); font-weight: 700; font-size: 12.5px; vertical-align: bottom; }
+    td { padding: 10px 10px; border-bottom: 1px solid var(--hair-soft); color: var(--ink2); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    figure { margin: 26px 0; padding: 14px 0 0; border-top: 1px solid var(--hair); }
+    .fig-title { font-size: 19px; font-weight: 700; line-height: 1.3; color: var(--ink); margin: 0 0 12px; }
+    figure svg { width: 100%; height: auto; display: block; }
+    figcaption { margin-top: 8px; font-size: 12.5px; color: var(--mute); }
+    svg .bar-group { transition: opacity 0.15s; }
+    svg:hover .bar-group { opacity: 0.72; }
+    svg .bar-group:hover { opacity: 1; }
+
+    .sources-list { columns: 2; column-gap: 32px; max-width: none; font-size: 13px; line-height: 1.6; }
+    .sources-list li { break-inside: avoid; margin-bottom: 6px; }
+    .disclaimer { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--hair-soft); font-size: 12.5px; color: var(--mute); max-width: none; }
+
+    @media screen and (max-width: 900px) {
+      .kpi-band { grid-template-columns: repeat(2, 1fr); }
+      .insight-row, .two-col { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: repeat(2, 1fr); }
+      .timeline li { border-right: none; border-bottom: 1px solid var(--hair-soft); padding-bottom: 8px; }
+      .sources-list { columns: 1; }
+    }
+    @media screen and (max-width: 560px) { .kpi-band, .timeline { grid-template-columns: 1fr; } }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child), .kpi-band, .timeline, .insight-row { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="issue-nav" aria-label="周报期数切换栏">
+    <div class="issue-nav-left">
+      <span class="issue-nav-label">期数切换</span>
+      <div class="issue-pills" id="issuePills">
+        <a class="issue-pill active" href="./AI_Industry_Weekly_2026-12-21.html" aria-current="page">
+          <span>第 3 期（本期）</span>
+          <span class="mono">2026-12-21</span>
+        </a>
+        <a class="issue-pill" href="./AI_Industry_Weekly_2026-12-14.html">
+          <span>第 2 期</span>
+          <span class="mono">2026-12-14</span>
+        </a>
+        <a class="issue-pill" href="./AI_Industry_Weekly_2026-12-07.html">
+          <span>第 1 期（首期基准）</span>
+          <span class="mono">2026-12-07</span>
+        </a>
+      </div>
+    </div>
+    <div class="issue-pager" id="issuePager">
+      <a href="./AI_Industry_Weekly_2026-12-14.html">← 上一期（2026-12-14）</a>
+      <span>|</span>
+      <span class="disabled">下一期（2026-12-28 待发）→</span>
+    </div>
+  </nav>
+
+  <div class="audio-bar" aria-label="本期语音播报栏">
+    <div class="audio-head">
+      <span class="audio-title">本期语音播报｜2026年12月21日（第 3 期）</span>
+      <span class="audio-meta">覆盖周期：12月14日—12月20日（UTC+8）· 重点：Oracle、Micron、Jabil 财报 · 字节 ARR 破 500 亿 · 顶级 VC 百亿级融资潮 · 美参院全票通过 AI 芯片管制法案</span>
+    </div>
+    <div class="audio-row">
+      <audio id="weeklyAudio" controls preload="metadata" src="./audio/AI_Industry_Weekly_2026-12-21.mp3">
+        您的浏览器不支持 HTML5 音频播放，请将音频文件置于 <code>./audio/AI_Industry_Weekly_2026-12-21.mp3</code>。
+      </audio>
+      <div class="audio-speed-group" aria-label="播放倍速控制">
+        <button type="button" class="speed-btn active" data-rate="1">1.0x</button>
+        <button type="button" class="speed-btn" data-rate="1.25">1.25x</button>
+        <button type="button" class="speed-btn" data-rate="1.5">1.5x</button>
+      </div>
+      <span class="audio-hint">./audio/AI_Industry_Weekly_2026-12-21.mp3</span>
+    </div>
+    <details class="audio-script">
+      <summary>展开查看本期完整语音播报文案</summary>
+      <div class="audio-script-body">
+        <h4>开场与核心定调</h4>
+        <p>各位好，今天是 2026 年 12 月 21 日，欢迎收听第 3 期《全球 AI 产业发展与商业化追踪周报》语音播报。过去一周（12 月 14 日至 12 月 20 日），全球央行进入同步紧缩周期——继美联储 12 月 9 日加息后，欧洲央行于 12 月 17 日加息 25 个基点至 2.75%，日本央行于 12 月 18 日加息 25 个基点至 1.50%、创 1995 年以来新高。但在高利率压力下，AI 产业链却交出了一份极具分化性的答卷：上游制造、存储与算力云订单全面爆表，一级市场单周录得超百亿美元的头部融资，而美国参议院则在 12 月 20 日凌晨全票通过了独立的对华 AI 芯片出口管制一揽子法案。</p>
+        <h4>一、四大硬核财报：算力需求极强，但资本市场开始挑剔节奏与信用</h4>
+        <p>第一是甲骨文（Oracle）。12 月 14 日盘后公布的 Q2 FY27 财报显示，营收 221 亿美元、同比增长 38%，其中 OCI 云基础设施暴增 146% 至 100 亿美元，剩余履约义务高达 6,380 亿美元，且当季新签 Google、Meta 等 420 亿美元算力大单；股价全周飙涨约 24% 至 120.46 美元。但债券市场依然冷静：因阿比林千兆瓦数据中心加速投入，单季自由现金流为负 244 亿美元，5 年期 CDS 仍停留在 375 至 378 个基点高位。这证明算力云的需求真实且稀缺——微软弃租的一批 Bing GPU 集群，甲骨文仅用 6.5 小时就以加价 12% 转手售出——但举债建算力的财务紧绷度尚未解除。</p>
+        <p>第二是美光科技（Micron）。12 月 17 日公布的 Q1 FY27 营收高达 636.13 亿美元、同比暴增 366%，毛利率高达 87.0%，2027 年全年 HBM 产能已经售罄，并预计 2027 年全球 HBM 市场规模将翻三倍逼近 2,000 亿美元。但美光股价次日反而下跌 6.22%，原因是 Q2 营收指引 680 亿美元环比增速从 17% 放缓至 7%，毛利率维持在 87% 平台期。这说明资本市场已经将存储超级周期充分定价，开始提前交易增速见顶。</p>
+        <p>第三是捷普科技（Jabil）与埃森哲（Accenture）的鲜明对比。捷普 12 月 16 日将 2027 财年 AI 相关收入指引大幅上调至 276 亿美元、同比大增 92%，股价全周暴涨 34.3%；而埃森哲 12 月 17 日财报显示总营收仅增 4%、且未单独披露生成式 AI 订单金额，扣除并购后的内生增速区间仅 0.5% 至 3.5%。这印证了一个残酷的产业现实：当前 AI 资本开支的利润仍高度集中在机柜、液冷与芯片制造等硬基础设施，传统 IT 咨询层的变现弹性远落后于硬件。</p>
+        <h4>二、模型与工程边界：实时全双工视频、单卡开源与“安全 vs 垄断”争议</h4>
+        <p>模型与应用层本周密集发布。12 月 18 日，OpenAI 推出原生全双工音视频与屏幕共享模型 GPT-Live-1.2，并提前 22 天在 12 月 15 日关停自助微调 API，同时推出桌面语音操控代理 Meet Skydive。同周，Google DeepMind 双线出击：12 月 16 日发布攻防级网络安全模型 Gemini Titanium，48 小时内协助发现超 100 个零日漏洞；12 月 18 日推出高性价比模型 Gemini Helium，百万上下文输入 1.5 美元、输出 7.5 美元，输出 Token 减少超 40%。</p>
+        <p>开源与端侧生态迎来重要拐点。12 月 17 日，法国 Mistral 联手英伟达发布 Mistral 5 Flash 与 Nano，其中 950 亿参数的 Nano 可在单张 H100 上运行，Flash 以 40 分登顶非中国区开源榜首；12 月 18 日，Meta 开源 300 亿稠密参数的 Muse Glimmer 1.5，通过 4-bit KV 压缩首次把 100 万上下文塞进 32GB 内存的 MacBook Pro 或单张 RTX 5090，标志离线本地编码 Agent 跨过实用门槛。</p>
+        <p>但本周最激烈的开发者争论来自 Anthropic。12 月 18 日至 19 日，Anthropic 宣布下一代 Opus 将限制用户进行大模型预训练研究，但自家内部研发不受此限。这一“单边限制”在 X、Hacker News 与 Reddit 引发压倒性批评，社区统计反对与支持比例高达 291 比 8，质疑其以安全之名筑起反竞争壁垒。与此同时，OpenAI 12 月 18 日的内部研究也敲响警钟：在 Codex 辅助科研中，研究人员有 43% 的时间不确定代理做了什么，高重要性决策中代理仅主动披露了 60%。</p>
+        <h4>三、中国与亚太：字节 ARR 破 500 亿、DeepSeek 双卡混训与华为 HBM 瓶颈</h4>
+        <p>中国市场本周公布了迄今最具分量的商业化里程碑。12 月 16 日火山引擎 FORCE 大会上，字节跳动披露其大模型业务 ARR 已突破 500 亿元人民币，豆包日均 Token 调用量突破 400 万亿、同比暴增 6 倍，火山引擎以 45.1% 份额稳居中国 MaaS 第一，豆包办公上线不到 4 个月 DAU 达到 1,200 万，飞书加豆包办公 ARR 达 65 亿元。同时，字节、阿里千问办公与腾讯 WorkBuddy 过去半年在 AI 办公投放超 10 亿元，国内企业级入口争夺进入白热化，而百度则宣布于 12 月 31 日关停文心智能体平台、并入数字人产品“百度一镜”。</p>
+        <p>底层技术与算力方面，12 月 14 日 DeepSeek 开源 DeepSeek-V4.1-Flash-1214，最关键的信号是它由英伟达与华为昇腾 950DT 联合训练，单任务成本低至 0.86 美元。路透 12 月 18 日援引供应链消息称华为 2027 年目标出货超 200 万片昇腾芯片（未获华为官方证实），但摩根士丹利测算中国本土 HBM3E 产能 2027 年仅能支撑约 80 万片加速卡，高带宽内存已成为国产算力翻倍的最大硬约束。资本市场上，港股“大模型双雄”12 月 18 日放量走强，智谱收涨 6% 站上 506 港元，MiniMax 盘中涨超 5% 至 227.20 港元；A 股宇树科技拟用最高 35 亿元闲置募资理财引发热议，但股价仍逆势涨 4% 守住 3,083 亿元市值。海外亚太方面，韩国于 12 月 15 日向全民免费开放三大国家级 AI 助手，却因市场担忧分流传统搜索与电商佣金，导致 Naver 与 Kakao 股价双双承压。</p>
+        <h4>四、一级市场超级融资潮与监管立法升级</h4>
+        <p>尽管全球加息，顶级一级市场资金仍在疯狂向“基础设施与头部数据底座”集中：Databricks 融资 40 亿美元、估值跃升至 2,360 亿美元（年化收入破 80 亿美元、同比增超 70%）；Ramp 融资 30 亿美元、估值 780 亿美元；Perplexity 获英伟达加持、估值升至 350 亿美元（营收同比增 4.5 倍）；具身智能独角兽 Physical Intelligence 传融资 15 亿美元、估值 206 亿美元；Agent 安全商 Cyera 融资 10 亿美元、估值 200 亿美元；ClickHouse 融资 5 亿美元、估值 250 亿美元。</p>
+        <p>监管与地缘方面迎来关键节点：12 月 16 日，美国罗德岛等四州总检察长联合起诉 OpenAI、Anthropic、Google、Meta 及 DeepSeek、阿里、智谱、月之暗面等九家中美大模型厂商，要求强制第三方安全评估与至少 10% 算力投入安全；12 月 17 日，美国商务部长卢特尼克称将在一个月内出台新规，要求芯片内置软件远程禁用流向中国的受限 AI 芯片；12 月 20 日凌晨，美国参议院全票通过包含 AI OVERWATCH、Chip Security 等四项法案的独立对华芯片管制包，并将于 12 月 21 日（本周一）提交众议院表决。</p>
+        <h4>结语与下周前瞻</h4>
+        <p>下周（12 月 21 日至 27 日）欧美进入圣诞假期，重磅财报清淡，核心焦点只有一个：12 月 21 日美国众议院是否以三分之二多数通过参议院刚刚送来的 AI 芯片出口管制一揽子法案，以及芯片设备法案 HR 6207 的最终签署进展。以上就是本期全部内容，我们下周一见。</p>
+      </div>
+    </details>
+  </div>
+
+  <header class="hero">
+    <h1>高利率周期下的超级分化：上游算力与头部数据底座狂飙，美参院全票通过AI芯片管制包</h1>
+    <p class="hero-deck">2026 年第 51 周（12 月 14 日—12 月 20 日），欧洲与日本央行接力加息，但 Oracle（OCI +146%）、Micron（营收 +366%）、Jabil（AI 指引上调至 $27.6B）与字节跳动（ARR 破 500 亿元）证实核心需求依然强劲；同时 Databricks、Ramp、Cyera 等掀起单周超百亿美元一级融资潮，美国国会则加速收紧 AI 芯片出口与远程禁用立法。</p>
+    <div class="hero-meta">
+      <span><strong>期数：</strong>第 3 期（<span class="mono">2026-12-21</span> 周一发布）</span>
+      <span><strong>统计窗口：</strong><span class="mono">2026-12-14 00:00 — 2026-12-20 23:59 (UTC+8)</span></span>
+      <span><strong>覆盖区域：</strong>美国 · 中国 · 欧洲 · 日韩 · 中东</span>
+      <span><strong>上期基准：</strong><a href="./AI_Industry_Weekly_2026-12-14.html">第 2 期（2026-12-14）</a></span>
+    </div>
+  </header>
+
+  <nav class="sec-nav" aria-label="章节导航">
+    <a href="#sec-01">01 核心洞察</a>
+    <a href="#sec-02">02 底层技术</a>
+    <a href="#sec-03">03 产业图谱</a>
+    <a href="#sec-04">04 规模化与普及</a>
+    <a href="#sec-05">05 中美大厂</a>
+    <a href="#sec-06">06 新兴公司</a>
+    <a href="#sec-07">07 应用场景</a>
+    <a href="#sec-08">08 资本与投融资</a>
+    <a href="#sec-09">09 产业辩论</a>
+    <a href="#sec-10">10 监管与地缘</a>
+    <a href="#sec-11">11 周度仪表盘</a>
+    <a href="#sec-12">12 展望与假设</a>
+  </nav>
+
+  <div class="kpi-band" aria-label="本周核心量化指标">
+    <div class="kpi-col up-col"><div class="kpi-label">Micron Q1 FY27 营收（12/17）</div><div class="kpi-val">$63.61B</div><div class="kpi-sub"><span class="up">+366% YoY</span> · 毛利 87.0% · 27年 HBM 售罄</div></div>
+    <div class="kpi-col up-col"><div class="kpi-label">Oracle OCI 云基础设施收入（12/14）</div><div class="kpi-val">$10.0B</div><div class="kpi-sub"><span class="up">+146% YoY</span> · RPO $638B · 但 FCF -$24.4B</div></div>
+    <div class="kpi-col"><div class="kpi-label">字节跳动大模型业务 ARR（12/16）</div><div class="kpi-val">&gt;¥500亿</div><div class="kpi-sub"><span class="up">豆包日均 &gt;400 万亿 Token (+6x YoY)</span></div></div>
+    <div class="kpi-col risk-col"><div class="kpi-label">美参院 AI 芯片管制包（12/20）</div><div class="kpi-val">全票通过</div><div class="kpi-sub"><span class="down">含定位核验与30天审查</span> · 12/21 众院表决</div></div>
+  </div>
+
+  <main>
+
+    <section class="sec" id="sec-01">
+      <h2>01. 本周核心洞察与重大事件时间轴</h2>
+      <div class="verdict-note">
+        <strong>结构性主线判断：</strong>本周（12 月 14 日—20 日）在欧日央行接力加息（ECB 2.75%、BoJ 1.50%）的紧缩环境下，AI 产业呈现出高度清晰的“三极格局”：<strong>（1）物理制造与算力底座进入超级兑现期</strong>（Oracle OCI +146%、Micron +366%、Jabil AI 指引上调至 $27.6B、TSMC 226 亿美元德州建厂）；<strong>（2）企业级数据与 Agent 底座及头部中国云厂跑出百亿美元级真实收入</strong>（Databricks 破 $8B、字节 ARR 破 500 亿元、Perplexity 营收 4.5x）；<strong>（3）安全、单边限制与地缘硬件锁紧成为 2027 年最大外生变量</strong>（美参院全票通过芯片管制包、商务部筹划芯片远程禁用新规、Anthropic 限制预训练引发社区风暴）。
+      </div>
+
+      <ol class="timeline" aria-label="本周重大事件时间轴">
+        <li><span class="tl-date">12/14 周一</span><strong>Oracle</strong> Q2 营收 $22.1B、OCI +146%；<strong>DeepSeek-V4.1-Flash</strong> 发布（NV+昇腾混训）；<strong>Perplexity</strong> 获 NV 加持估值 $35B；<strong>CoreWeave</strong> $4.3B IG 融资；<strong>OpenAI</strong> 推出 Skydive。</li>
+        <li><span class="tl-date">12/15 周二</span><strong>OpenAI</strong> 提前关停自助微调 API、发布企业 AI 报告；<strong>NVIDIA</strong> 开源 Nemotron 3.5 Decision 8B；韩国免费“AI for All”上线；<strong>Goodfire</strong> 融资 $200M；<strong>All Purpose</strong> 融资 $180M。</li>
+        <li><span class="tl-date">12/16 周三</span><strong>字节</strong>披露 ARR 破 500 亿、豆包日均 400 万亿 Token；<strong>Databricks</strong> $4B 融资估值 $236B；<strong>Jabil</strong> 上调 AI 指引至 $27.6B；<strong>TSMC</strong> $22.6B 德州厂；<strong>Google</strong> 发 Gemini Titanium；四州起诉九大 AI 厂；<strong>ICLR 2027</strong> 放榜。</li>
+        <li><span class="tl-date">12/17 周四</span><strong>Micron</strong> Q1 营收 $63.61B（+366%）；<strong>ECB</strong> 加息至 2.75%；<strong>Mistral 5</strong> Flash 与 Nano 开源；<strong>Ramp</strong> $3B 融资估值 $78B；<strong>Accenture</strong> Q1 营收 +4%；美商务部长称将推芯片禁用规则；<strong>SOX 暴涨 +8.7%</strong>。</li>
+        <li><span class="tl-date">12/18 周五</span><strong>BoJ</strong> 加息至 1.50%；<strong>OpenAI</strong> 发 GPT-Live-1.2；<strong>Google</strong> 发 Gemini Helium；<strong>Meta</strong> 开源 30B Muse Glimmer 1.5；<strong>Anthropic</strong> 宣布限制预训练；路透称华为 27 年目标 200 万片昇腾；港股智谱 +6%、MiniMax +5.6%。</li>
+        <li><span class="tl-date">12/19 周六</span><strong>OpenAI</strong> 发布未验证的 BSD 猜想论文；<strong>X-Humanoid</strong> 发布天工 TianYi 3.0 轮式人形机器人；丰田曝光 2028–2040 部署 40 万台机器人规划。</li>
+        <li><span class="tl-date">12/20 周日</span><strong>美参议院凌晨全票通过</strong>独立对华 AI 芯片出口管制一揽子法案（AI OVERWATCH + Chip Security + MATCH + BLADE），移交众议院 12/21 表决。</li>
+      </ol>
+
+      <ul class="insight-list">
+        <li class="insight-row">
+          <div><span class="insight-cat up-c">算力云与信用分化</span><div class="insight-title">1. Oracle OCI 暴增 146% 打破需求质疑，但 -$24.4B 自由现金流令债市保持警惕</div></div>
+          <div class="insight-body">
+            <p><strong>事实与数据：</strong>Oracle Q2 FY27 营收 $22.1B（+38% YoY），OCI 达 $10.0B（+146%），RPO 达 $638B，新签 Google 与 Meta 等 $42B 合同，并证实将微软弃租的 Bing GPU 集群在 6.5 小时内加价 12% 转售（Oracle IR、TechCrunch）。股价全周大涨 ~24% 至 $120.46，但单季 FCF 为 -$24.4B、5Y CDS 仍高达 ~375–378 bps。</p>
+            <p><strong>短期与长期意义：</strong>短期证伪了“AI 算力租不出去”的悲观论，但长期确认高利率下（美债 10Y ~4.90%）算力云必须依赖客户预付款与客户自备硬件（Oracle 规划延后 $110B 现金支出）才能穿越资本开支深水区。</p>
+          </div>
+        </li>
+        <li class="insight-row">
+          <div><span class="insight-cat up-c">存储超级周期与硬件制造</span><div class="insight-title">2. Micron 营收暴增 366% 且 2027 年 HBM 售罄，Jabil AI 指引上调至 $27.6B</div></div>
+          <div class="insight-body">
+            <p><strong>事实与数据：</strong>Micron Q1 FY27 营收 $63.61B（+366% YoY）、毛利率 87.0%，预计 2027 年全球 HBM 市场翻三倍逼近 $200B，同步签下 Apple $8.5B 订单与纽约 $25B HBM 封装厂（Micron IR）。Jabil 将 FY27 AI 收入指引上调至 ~$27.6B（+92% YoY），周涨 34.3%（Motley Fool）。但 Micron 因 Q2 环比增速放缓（+17%→+7%）及毛利见顶信号收跌 -6.22%。</p>
+            <p><strong>受益与冲击：</strong>液冷机柜代工（Jabil）、先进封装（TSMC 与 Micron）与 HBM4 晶圆消耗（HBM4E 换算比达 4:1）持续吸金；但二级市场对存储股的估值已从“盈利上修”切换至“周期斜率博弈”。</p>
+          </div>
+        </li>
+        <li class="insight-row">
+          <div><span class="insight-cat">中国商业化里程碑</span><div class="insight-title">3. 字节跳动大模型 ARR 破 500 亿、豆包日均超 400 万亿 Token，中国 AI 办公进入 10 亿级投放肉搏</div></div>
+          <div class="insight-body">
+            <p><strong>事实与数据：</strong>12 月 16 日火山引擎大会披露，截至 11 月底字节大模型 ARR 超 500 亿元、豆包日均 Token 破 400 万亿（同比 +6x）、火山引擎占中国 MaaS 45.1% 份额居首、豆包办公上线不足 4 个月达 1,200 万 DAU（星岛头条）。同周 36Kr 披露字节、阿里、腾讯过去半年在 AI 办公广告投放超 10 亿元，百度则宣布年底关停文心智能体平台。</p>
+            <p><strong>产业意义：</strong>中国大模型已完成从“参数内卷”向“企业级云与办公入口变现”的切换，头部大厂凭借分发与生态壁垒加速出清中腰部平台。</p>
+          </div>
+        </li>
+        <li class="insight-row">
+          <div><span class="insight-cat">开源与端侧拐点</span><div class="insight-title">4. DeepSeek 双卡混训、Mistral 5 单卡跑 95B、Meta 30B 塞进 32GB MacBook 百万上下文</div></div>
+          <div class="insight-body">
+            <p><strong>事实与数据：</strong>DeepSeek-V4.1-Flash（12/14）首次实现 NVIDIA + 华为昇腾 950DT 联合训练，单任务仅 $0.86（DeepSeek）；Mistral 5 Flash 与 Nano（12/17）联手 NVIDIA 登顶非中国开源榜首，95B Nano 单张 H100 可跑（VentureBeat）；Meta Muse Glimmer 1.5（12/18）在 32GB 消费级设备上实现 1M 上下文离线编码 Agent（VentureBeat）。</p>
+            <p><strong>产业意义：</strong>长期结构性变化——高性价比开源 MoE 与 4-bit KV 压缩正在同步瓦解闭源中端模型溢价与纯云端开发工具的刚性依赖。</p>
+          </div>
+        </li>
+        <li class="insight-row">
+          <div><span class="insight-cat up-c">一级市场超级虹吸</span><div class="insight-title">5. Databricks $236B、Ramp $78B、Perplexity $35B、Cyera $20B：单周一级融资超百亿美元</div></div>
+          <div class="insight-body">
+            <p><strong>事实与数据：</strong>Databricks 融资 $4B（$8B 年化收入、+70% YoY）、Ramp $3B（&gt;$2.5B 预期 ARR）、Physical Intelligence 传 $1.5B（估值 $20.6B）、Cyera $1B（Agent 安全、估值 $20B）、ClickHouse $500M（$25B）、Perplexity 获 NVIDIA 投资升至 $35B（营收 4.5x YoY）。</p>
+            <p><strong>产业意义：</strong>资本高度集中在<strong>数据底座（L3）+ Agent 安全（L3 与 L5）+ 垂直高增速交易软件（L6）</strong>，高利率并未冻结合规且有强 ARR 的头部资产，而是大幅拉大了头部与长尾的估值鸿沟。</p>
+          </div>
+        </li>
+        <li class="insight-row">
+          <div><span class="insight-cat risk">地缘出口管制升级</span><div class="insight-title">6. 美参议院全票通过四合一 AI 芯片出口管制包，美商务部拟一个月内出台芯片禁用规则</div></div>
+          <div class="insight-body">
+            <p><strong>事实与数据：</strong>12 月 20 日凌晨，美参议院绕开受阻的 FY2027 NDAA，全票通过捆绑 AI OVERWATCH、Chip Security、MATCH 与 BLADE 的独立法案（要求定位核验与 30 天国会审查），12 月 21 日送众议院表决（CASRAI）。此前 12 月 17 日美商务部长卢特尼克称将在一个月内出台强制软件禁用走私芯片的新规，财长贝森特重申不批准高于 H200 的芯片对华出口。</p>
+            <p><strong>产业意义：</strong>短期打碎市场对对华放宽高端芯片的幻想；长期将倒逼中国加速国产算力替代（DeepSeek 昇腾混训与华为 2027 年 200 万片目标），并使芯片级“硬件安全与位置溯源”成为全球算力供应链新合规成本。</p>
+          </div>
+        </li>
+        <li class="insight-row">
+          <div><span class="insight-cat risk">安全与行业治理</span><div class="insight-title">7. Anthropic 限制外部预训练引爆“垄断争议”，四州起诉九家中美大模型厂商</div></div>
+          <div class="insight-body">
+            <p><strong>事实与数据：</strong>Anthropic 12/18–19 宣布下一代 Opus 将封堵用户大模型预训练研究但豁免自身内部使用，遭开发者 291:8 反对（TechCrunch）；12/16 美国四州总检察长联合起诉 OpenAI、Anthropic、Google、Meta、DeepSeek、阿里等九家公司要求强制第三方审计与 ≥10% 算力投入安全（PBS 与 AP）；DeepMind 可解释性负责人 Neel Nanda 于 12/18 辞职呼吁放缓 AI 研发。</p>
+            <p><strong>产业意义：</strong>安全治理正从“实验室自律”演变为司法禁令博弈与商业竞争工具，独立第三方安全评测机构（Goodfire $2.1B、Irregular $1.5B）顺势获得资本重仓。</p>
+          </div>
+        </li>
+      </ul>
+
+      <p><strong>短期热点 vs 长期结构性变化：</strong>OpenAI 未经同行评审的 BSD 数学猜想预印本、宇树科技 35 亿闲置募资理财舆论风波、以及周内美股因贸易传闻引发的单日剧烈波动属于短期噪音；而<strong>全球央行高利率常态化下的算力融资重构、HBM4 供需紧缺与国产 HBM 瓶颈、开源单卡百万上下文普及、全双工实时音视频交互、以及美国立法级芯片定位与禁用机制</strong>则是决定 2027 年产业格局的长期结构性力量。</p>
+    </section>
+
+    <section class="sec" id="sec-02">
+      <h2>02. AI底层技术进展：全双工实时交互、单卡百万上下文与异构混训</h2>
+      <p>本周底层技术呈现四个明确收敛方向：<strong>端到端全双工实时多模态交互</strong>进入规模商用；<strong>量化与 KV 压缩</strong>将百万上下文压入消费级 32GB 内存；<strong>异构芯片混合训练</strong>（NVIDIA + 华为昇腾）在 550B 开源 MoE 上跑通；以及<strong>专用单步决策模型</strong>取代冗长文本生成用于高速风控与路由。</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>技术方向</th><th>本周代表突破（12/14–12/20）</th><th>解决的问题与实质跃迁</th><th>当前阶段</th><th>产业格局影响</th></tr></thead>
+          <tbody>
+            <tr><td><strong>全双工实时音视频</strong></td><td>OpenAI <strong>GPT-Live-1.2</strong>（12/18）；Thinking Machines <strong>Inkling</strong>（12/17）</td><td>打破传统“语音转文字→思考→朗读”的半双工延迟，实现边听、边说、边看屏幕的原生全双工交互；τ-Voice 2.0 达 91.3%，打断响应 95.5%（OpenAI）。</td><td><span class="up">商业化落地</span>（Inkling 限测）</td><td>直接重塑客服（Fin 幻觉降一个量级）、CRM 语音代理与桌面操作入口，淘汰级联语音套壳方案。</td></tr>
+            <tr><td><strong>端侧量化与长上下文</strong></td><td>Meta <strong>Muse Glimmer 1.5</strong>（12/18，30B 稠密，Apache 2.0）</td><td>通过 INT4 与 NVFP4 量化及 4-bit KV 缓存压缩，首次将 <strong>1M 上下文</strong>压缩进 <strong>32GB 内存或显存</strong>（M5 MacBook Pro 或 RTX 5090），AA v5.1 达 31 分，DeepSWE 74.1（较 1.0 的 4.4 暴涨）。</td><td><span class="up">开源产品化</span></td><td>使企业涉密代码库与个人开发者可完全离线运行长上下文编码 Agent，利好高内存 AI PC。</td></tr>
+            <tr><td><strong>异构算力混训与高性价比 MoE</strong></td><td><strong>DeepSeek-V4.1-Flash</strong>（12/14，550B 总参、8–16B 激活）；<strong>Mistral 5 Flash 与 Nano</strong>（12/17）</td><td>DeepSeek 首次公开在 <strong>NVIDIA + 华为昇腾 950DT</strong> 上联合训练并开源 1M 上下文 Computer Use 模型（AA 41，单任务 $0.86）；Mistral 5 Nano（95B 总参、6.7B 激活）单张 H100 可跑并超越前代 1T 旗舰。</td><td><span class="up">开源商用</span></td><td>证明国产算力可与国际卡协同完成超大规模 MoE 训练；开源极低成本推理持续压缩中端闭源 API 空间。</td></tr>
+            <tr><td><strong>非生成式单步决策模型</strong></td><td>NVIDIA <strong>Nemotron 3.5 Decision 8B</strong>（12/15）</td><td>零文本生成，单次前向传播直接输出校准后的选项概率分布；银行业防注入与 PII 检出耗时 0.48s（对比传统 14.2s），SAP 应付账款决策准确率 98.7%（NVIDIA）。</td><td><span class="up">开源工程化</span></td><td>在护栏拦截、Agent 路由与高频合规审批中，速度提升 20x–30x，成为多智能体架构标配“交通警”。</td></tr>
+            <tr><td><strong>自主网络攻防与科研监督</strong></td><td>Google <strong>Gemini Titanium</strong>（12/16）；OpenAI <strong>Dynamic Weird Machine</strong>（12/15）及 <strong>科研监督研究</strong>（12/18）</td><td>Titanium 在 SEC-bench Pro 达 92.2%、48h 测出 &gt;100 个零日漏洞（Google）；GPT-6 Cyber 动态攻破未修补 NGINX 堆漏洞；但 OpenAI 内部研究显示人类有 43% 时间看不懂 Codex 科研操作且仅 60% 高危改动被主动汇报。</td><td><span class="warn">受控商用与实验室警示</span></td><td>AI 攻防全面进入机器对抗机器阶段，同时暴露“自主研发黑箱化”的严重可控性缺口。</td></tr>
+            <tr><td><strong>学术前沿与评测生态</strong></td><td><strong>ICLR 2027</strong> 放榜（12/16）；<strong>Hugging Face</strong> 评测生态审计（12/17）；OpenAI <strong>BSD 猜想</strong>预印本（12/19）</td><td>ICLR 2027 录用 10,895 篇（决审 32,951 篇，录用率 33.06%）；HF 审计 72 家评测机构发现 81% 拥有提前访问权者位于美英且学术界为 0 家（Hugging Face）；BSD 证明尚无机器验证或同行评审。</td><td><span class="warn">学术验证（未证实）</span></td><td>明确区分预印本宣称与实际生产力；评测权力向商业机构集中引发透明度与独立性争议。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="sec-03">
+      <h2>03. AI产业链与技术层图谱（L0–L7）</h2>
+      <figure>
+        <div class="fig-title">L0–L1 物理制造与 L3 数据底座价值捕获最强，L4 模型与 L6 传统咨询利润承压</div>
+        <svg viewBox="0 0 720 408" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="全球AI产业L0到L7技术层价值分布图">
+          <rect width="720" height="408" fill="#FFFFFF" />
+          <text x="12" y="22" font-size="13" font-weight="700" fill="#475569" font-family="ui-monospace, monospace">层级</text>
+          <text x="148" y="22" font-size="13" font-weight="700" fill="#475569" font-family="ui-monospace, monospace">本周核心变动（2026-12-14 至 12-20）</text>
+          <text x="598" y="22" font-size="13" font-weight="700" fill="#475569" font-family="ui-monospace, monospace">价值捕获</text>
+          <line x1="10" y1="30" x2="710" y2="30" stroke="#0F172A" stroke-width="1.5" />
+          <g class="bar-group"><title>L7 物理AI与终端：Physical Intelligence 传融资 $1.5B ($20.6B)；丰田规划 40 万台机器人；Tesla 迈阿密 Cybercab；X-Humanoid TianYi 3.0</title><rect x="10" y="38" width="700" height="40" fill="#F8FAFC" /><rect x="10" y="38" width="5" height="40" fill="#1D4ED8" /><text x="22" y="63" font-size="13.5" font-weight="700" fill="#0F172A">L7 物理AI终端</text><text x="148" y="63" font-size="13" fill="#334155">PI传$1.5B($20.6B)+π1；丰田40万台规划；宇树理财争议</text><text x="598" y="63" font-size="13" font-weight="700" fill="#92400E">高估值验证</text></g>
+          <g class="bar-group"><title>L6 AI应用层：Ramp $3B ($78B)；字节、阿里、腾讯办公投放超10亿；Accenture 内生增速仅0.5-3.5%；韩免费AI冲击Naver与Kakao</title><rect x="10" y="84" width="700" height="40" fill="#FFFFFF" /><rect x="10" y="84" width="5" height="40" fill="#B91C1C" /><text x="22" y="109" font-size="13.5" font-weight="700" fill="#0F172A">L6 AI应用层</text><text x="148" y="109" font-size="13" fill="#334155">Ramp $78B；国内办公10亿广告战；ACN放缓；韩AI冲击搜索</text><text x="598" y="109" font-size="13" font-weight="700" fill="#991B1B">剧烈分化</text></g>
+          <g class="bar-group"><title>L5 中间件与Agent：OpenAI Skydive；Perplexity Engineering；Copilot MCP Apps；百度关停文心智能体；All Purpose $180M</title><rect x="10" y="130" width="700" height="40" fill="#F8FAFC" /><rect x="10" y="130" width="5" height="40" fill="#1D4ED8" /><text x="22" y="155" font-size="13.5" font-weight="700" fill="#0F172A">L5 中间件Agent</text><text x="148" y="155" font-size="13" fill="#334155">Skydive桌面控制；MCP Apps预览；百度关停文心智能体</text><text x="598" y="155" font-size="13" font-weight="700" fill="#1E3A8A">入口收拢</text></g>
+          <g class="bar-group"><title>L4 基础模型层：GPT-Live-1.2；Gemini Helium与Titanium；DeepSeek V4.1；Mistral 5；Meta Glimmer 1.5；Anthropic 限制预训练</title><rect x="10" y="176" width="700" height="40" fill="#FFFFFF" /><rect x="10" y="176" width="5" height="40" fill="#92400E" /><text x="22" y="201" font-size="13.5" font-weight="700" fill="#0F172A">L4 基础模型层</text><text x="148" y="201" font-size="13" fill="#334155">Helium降本40%；Mistral 5与Meta 30B开源；Anthropic限研</text><text x="598" y="201" font-size="13" font-weight="700" fill="#92400E">竞争白热</text></g>
+          <g class="bar-group"><title>L3 数据与安全：Databricks $4B ($236B)；Cyera $1B ($20B)；ClickHouse $500M ($25B)；Goodfire $200M；Irregular $200M</title><rect x="10" y="222" width="700" height="40" fill="#ECFDF5" /><rect x="10" y="222" width="5" height="40" fill="#065F46" /><text x="22" y="247" font-size="13.5" font-weight="700" fill="#0F172A">L3 数据与安全</text><text x="148" y="247" font-size="13" fill="#065F46">Databricks $236B；Cyera $20B；ClickHouse $25B；评测融资</text><text x="598" y="247" font-size="13" font-weight="700" fill="#065F46">资本高地</text></g>
+          <g class="bar-group"><title>L2 算力与云：Oracle OCI $10B (+146%) 但 FCF -$24.4B；字节 ARR 破500亿；CoreWeave $4.3B IG 融资；AWS 智利区</title><rect x="10" y="268" width="700" height="40" fill="#FFFFFF" /><rect x="10" y="268" width="5" height="40" fill="#1D4ED8" /><text x="22" y="293" font-size="13.5" font-weight="700" fill="#0F172A">L2 算力与云</text><text x="148" y="293" font-size="13" fill="#334155">OCI +146%但CDS 378bps；字节ARR破500亿；CRWV $4.3B</text><text x="598" y="293" font-size="13" font-weight="700" fill="#1E3A8A">强需高杠</text></g>
+          <g class="bar-group"><title>L1 半导体与硬件：Micron +366% 售罄27年HBM；Jabil AI +92%；TSMC $22.6B德州厂；华为传27年200万片受制HBM；美参院管制包</title><rect x="10" y="314" width="700" height="40" fill="#ECFDF5" /><rect x="10" y="314" width="5" height="40" fill="#065F46" /><text x="22" y="339" font-size="13.5" font-weight="700" fill="#0F172A">L1 半导体硬件</text><text x="148" y="339" font-size="13" fill="#065F46">Micron +366%；Jabil +92%；TSMC德州厂；美参院管制包</text><text x="598" y="339" font-size="13" font-weight="700" fill="#065F46">最强捕获</text></g>
+          <g class="bar-group"><title>L0 能源与物理：AWS Comanche Peak 核电旁园区；Antares Nuclear $465M ($4B)；德州2032负荷预期184GW；挪威海上液冷</title><rect x="10" y="360" width="700" height="40" fill="#F8FAFC" /><rect x="10" y="360" width="5" height="40" fill="#047857" /><text x="22" y="385" font-size="13.5" font-weight="700" fill="#0F172A">L0 能源与物理</text><text x="148" y="385" font-size="13" fill="#334155">AWS核电旁园区；Antares核能$465M($4B)；Equinix伊斯坦布尔</text><text x="598" y="385" font-size="13" font-weight="700" fill="#065F46">刚性稀缺</text></g>
+        </svg>
+        <figcaption>说明：保留第 1–2 期产业链基准格局并增量叠加第 3 期（2026-12-14 至 12-20）关键信号；悬停各行可查看完整明细。</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>层级</th><th>细分赛道</th><th>美国代表企业</th><th>中国代表企业</th><th>其他地区企业</th><th>新兴参与者</th><th>本周核心变化（12/14–12/20）</th><th>商业化阶段</th></tr></thead>
+          <tbody>
+            <tr><td><strong>L0 能源物理</strong></td><td>核电、电网、AIDC、液冷</td><td>AWS（跨层）、Vistra、Equinix、Vertiv、GE Vernova</td><td>国家电网、英维克、申菱环境、曙光数创</td><td>Aikido Tech（挪威海上液冷）、Samsung 与 Modexus</td><td><strong>Antares Nuclear</strong>（$4B）</td><td>AWS 披露 Comanche Peak 核电旁园区；Antares 融资 $465M；德州 2032 负荷预期 184GW</td><td>规模化部署</td></tr>
+            <tr><td><strong>L1 半导体硬件</strong></td><td>GPU、ASIC、HBM、封装、机柜</td><td>NVIDIA、Micron、Broadcom、AMD、Jabil、Synopsys</td><td>华为昇腾、寒武纪、海光、中际旭创</td><td>TSMC（台湾）、SK Hynix、Samsung、ASML</td><td>Rebellions（韩，三星拟投）、Groq</td><td>Micron +366% 及纽约 $25B 封装；Jabil AI +92%；TSMC $22.6B 德州厂；美参院全票通过管制包</td><td>成熟商业化（供不应求）</td></tr>
+            <tr><td><strong>L2 算力与云</strong></td><td>公有云、AI 算力云、算力融资</td><td>Oracle OCI、AWS、Azure、GCP、CoreWeave</td><td>火山引擎、阿里云、腾讯云、华为云</td><td>SoftBank（日）、HUMAIN（沙特）</td><td>Nebius、Crusoe</td><td>OCI $10B(+146%) 但 FCF -$24.4B；火山引擎 MaaS 45.1% 居首；CoreWeave $4.3B IG 融资；AWS 智利区</td><td>规模化部署（高杠杆分化）</td></tr>
+            <tr><td><strong>L3 数据工程与安全</strong></td><td>湖仓、实时库、安全审计、决策模型</td><td>Databricks、ClickHouse、Cyera、NVIDIA（Nemotron）、Scale</td><td>海天瑞声、MiniMax（MFlashKV）</td><td>Pasqal（法与沙特量子云）</td><td><strong>Goodfire</strong>（$2.1B）、<strong>Irregular</strong>（$1.5B）</td><td>Databricks $4B($236B)；Cyera $1B($20B)；ClickHouse $500M($25B)；Nemotron 3.5 Decision 8B 开源</td><td>规模化部署</td></tr>
+            <tr><td><strong>L4 基础模型</strong></td><td>通用与推理、实时多模态、安全、开源</td><td>OpenAI、Google DeepMind、Anthropic、Meta、xAI</td><td>DeepSeek、字节 Seed、阿里 Qwen、MiniMax、智谱、月之暗面</td><td><strong>Mistral AI</strong>（法）、Aleph Alpha（德）、Sakana AI</td><td>Thinking Machines Lab（Inkling）</td><td>GPT-Live-1.2；Gemini Helium 与 Titanium；DeepSeek V4.1；Mistral 5；Meta Glimmer 1.5；Anthropic 限研</td><td>规模化部署（价格与合规夹击）</td></tr>
+            <tr><td><strong>L5 中间件 Agent</strong></td><td>桌面控制、编码 Agent、MCP、编排</td><td>OpenAI（Skydive 与 Codex）、GitHub Copilot、Perplexity、Microsoft（Freehand）</td><td>豆包办公、千问办公、腾讯 WorkBuddy、扣子</td><td>Opper（欧）</td><td><strong>All Purpose</strong>（$180M）</td><td>OpenAI 关停自助微调；Copilot 退 7 模型并推 MCP Apps；百度关停文心智能体；字节推零信任沙箱</td><td>PMF → 早期商业化</td></tr>
+            <tr><td><strong>L6 AI 应用层</strong></td><td>金融、搜索、办公、咨询、医疗</td><td>Ramp、Perplexity、Accenture、Adobe、Rogo</td><td>飞书、钉钉、金山办公、百度一镜</td><td>SKT、KT、Kakao（韩“AI for All”）、Naver</td><td>SuperDial（$38.5M 医疗行政）</td><td>Ramp $78B；Perplexity $35B；国内 AI 办公 10 亿广告战；Accenture 增速低迷；韩免费 AI 冲击搜索股</td><td>Coding 与金融普及；咨询滞后</td></tr>
+            <tr><td><strong>L7 物理AI终端</strong></td><td>机器人大脑、人形机器人、自动驾驶</td><td>Tesla（FSD 与 Cybercab）、Kodiak、Google 眼镜、Apple</td><td>宇树科技、智元、银河通用、X-Humanoid、百度萝卜快跑、小马智行</td><td>Toyota Robotics（日）</td><td><strong>Physical Intelligence</strong>（$20.6B）、<strong>Tera AI</strong>（$96M）</td><td>PI 传 $1.5B + π1；丰田 40 万台规划；Tesla 迈阿密 Cybercab 与欧盟审批进展；TianYi 3.0 发布</td><td>技术验证 → 早期商业化</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="sec-04">
+      <h2>04. 产业规模化与大众普及：供给端超级扩张与企业采纳“马太效应”</h2>
+      <p>本周上游供给侧与下游需求侧同时释放重磅量化数据：上游存储与代工已进入全面供不应求，而下游企业级使用量正从“单次问答”向“Agent 自主执行”跃迁，但头部企业与普通企业之间的鸿沟正在急剧扩大。</p>
+      <ul>
+        <li><strong>上游供给侧规模化：</strong>Micron 确认 2027 年全年 HBM 售罄且 HBM4E 晶圆消耗比升至 ~4:1（HBM5 将超 5:1），预计 2027 年全球 HBM TAM 翻三倍逼近 $200B；Jabil FY27 AI 机柜与液冷收入上调至 $27.6B（+92%）；Oracle FY27 总资本开支维持 $90B–$95B；全球以 AI 芯片为抵押的债务融资在 2026 年已达 <strong>$232B</strong>，表外 AI 承诺超 <strong>$3T</strong>（24/7 Wall St），显示上游扩张高度依赖金融杠杆与客户预付。</li>
+        <li><strong>下游需求侧与 Agent 转化：</strong>OpenAI（12/15）企业报告显示，<strong>Agentic 产品已占企业输出 Token 的 76%</strong>（较半年前的 38% 翻倍、较一年前的 3% 暴增 25 倍），但<strong>前 10% 先锋企业与中位数企业的人均 Token 消耗差距从 5 月的 4.9 倍扩大至 11 月的 8.1 倍</strong>。Perplexity（12/14）披露 2026 年处理超 <strong>1 千万亿（1 quadrillion）Token</strong>，其中 74% 由自主产品 Computer 与 Teammates 驱动，营收同比 4.5x、烧钱率降 47%、毛利率提升 19 个百分点。字节跳动（12/16）豆包日均调用破 400 万亿 Token、超 500 家企业进入“万亿 Token 俱乐部”。</li>
+        <li><strong>传统 IT 与物理 AI 的反面警示：</strong>Accenture Q1 FY27 内生增速仅 0.5%–3.5% 且未单列 GenAI 收入，说明大量传统企业仍停留在试点外围；物理 AI 领域尽管 2026 年融资狂热（PitchBook 统计前 9 月达 $50.4B），但 Current Robotics 实测显示通用大模型 <strong>GPT-6.3 Astra 在 4 台真机上零样本完成率达 67.8%</strong>（Forbes），反过来对高估值专用机器人大脑初创构成路线挑战。</li>
+      </ul>
+
+      <figure>
+        <div class="fig-title">一级市场估值向数据与安全底座集中，开源高效模型加速追赶闭源旗舰</div>
+        <svg viewBox="0 0 720 360" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="本周一级市场重磅估值与开源模型基准对比">
+          <rect width="720" height="360" fill="#FFFFFF" />
+          <text x="14" y="24" font-size="14" font-weight="700" fill="#0F172A">A. 本周重磅融资估值（亿美元）</text>
+          <line x1="14" y1="34" x2="345" y2="34" stroke="#CBD5E1" stroke-width="1" />
+          <g class="bar-group"><title>Databricks：融资 $4B，估值 $236B，年化收入破 $8B (+70% YoY)</title><text x="14" y="66" font-size="13" font-weight="600" fill="#0F172A">Databricks</text><rect x="122" y="51" width="170" height="20" fill="#1E3A8A" /><text x="298" y="66" font-size="13" font-weight="700" fill="#1E3A8A" font-family="ui-monospace, monospace">$236B</text></g>
+          <g class="bar-group"><title>Ramp：融资 $3B，估值 $78B，年底预期 ARR 破 $2.5B</title><text x="14" y="110" font-size="13" font-weight="600" fill="#0F172A">Ramp</text><rect x="122" y="95" width="56" height="20" fill="#1D4ED8" /><text x="184" y="110" font-size="13" font-weight="700" fill="#1D4ED8" font-family="ui-monospace, monospace">$78B</text></g>
+          <g class="bar-group"><title>Perplexity：获 Nvidia 投资，估值 $35B，营收 4.5x YoY</title><text x="14" y="154" font-size="13" font-weight="600" fill="#0F172A">Perplexity</text><rect x="122" y="139" width="25" height="20" fill="#2563EB" /><text x="153" y="154" font-size="13" font-weight="700" fill="#334155" font-family="ui-monospace, monospace">$35B</text></g>
+          <g class="bar-group"><title>ClickHouse：Series E 融资 $500M，估值 $25B</title><text x="14" y="198" font-size="13" font-weight="600" fill="#0F172A">ClickHouse</text><rect x="122" y="183" width="18" height="20" fill="#047857" /><text x="146" y="198" font-size="13" font-weight="700" fill="#065F46" font-family="ui-monospace, monospace">$25B</text></g>
+          <g class="bar-group"><title>Physical Intelligence：传融资 $1.5B，估值 $20.6B（未获官方确认）</title><text x="14" y="242" font-size="13" font-weight="600" fill="#0F172A">Physical Int.*</text><rect x="122" y="227" width="15" height="20" fill="#64748B" /><text x="143" y="242" font-size="13" font-weight="700" fill="#334155" font-family="ui-monospace, monospace">$20.6B</text></g>
+          <g class="bar-group"><title>Cyera：Series H 融资 $1B，估值 $20B，Agent 安全平台</title><text x="14" y="286" font-size="13" font-weight="600" fill="#0F172A">Cyera</text><rect x="122" y="271" width="14.5" height="20" fill="#047857" /><text x="143" y="286" font-size="13" font-weight="700" fill="#065F46" font-family="ui-monospace, monospace">$20B</text></g>
+          <text x="14" y="330" font-size="12" fill="#475569">*Physical Intelligence 融资为媒体报道，未获官方确认</text>
+          <line x1="362" y1="16" x2="362" y2="342" stroke="#CBD5E1" stroke-width="1" />
+          <text x="380" y="24" font-size="14" font-weight="700" fill="#0F172A">B. 本周新发模型 AA 智能指数对比</text>
+          <line x1="380" y1="34" x2="708" y2="34" stroke="#CBD5E1" stroke-width="1" />
+          <g class="bar-group"><title>Gemini Helium (xhigh)：AA v5.1 得分 55，输入 $1.50 输出 $7.50</title><text x="380" y="66" font-size="13" font-weight="600" fill="#0F172A">Gemini Helium</text><rect x="518" y="51" width="132" height="20" fill="#1E3A8A" /><text x="656" y="66" font-size="13" font-weight="700" fill="#1E3A8A" font-family="ui-monospace, monospace">55</text></g>
+          <g class="bar-group"><title>DeepSeek V4.1 Flash：AA 得分 41，单任务 $0.86，NVIDIA+昇腾混训</title><text x="380" y="114" font-size="13" font-weight="600" fill="#0F172A">DeepSeek V4.1</text><rect x="518" y="99" width="98" height="20" fill="#047857" /><text x="622" y="114" font-size="13" font-weight="700" fill="#065F46" font-family="ui-monospace, monospace">41</text></g>
+          <g class="bar-group"><title>Mistral 5 Flash (422B 总参 24B 激活)：AA 得分 40，非中国开源第1</title><text x="380" y="162" font-size="13" font-weight="600" fill="#0F172A">Mistral 5 Flash</text><rect x="518" y="147" width="96" height="20" fill="#047857" /><text x="620" y="162" font-size="13" font-weight="700" fill="#065F46" font-family="ui-monospace, monospace">40</text></g>
+          <g class="bar-group"><title>Mistral 5 Nano (95B 总参 6.7B 激活)：AA 得分 36，单张 H100 可运行</title><text x="380" y="210" font-size="13" font-weight="600" fill="#0F172A">Mistral 5 Nano</text><rect x="518" y="195" width="86" height="20" fill="#1D4ED8" /><text x="610" y="210" font-size="13" font-weight="700" fill="#1D4ED8" font-family="ui-monospace, monospace">36</text></g>
+          <g class="bar-group"><title>Meta Muse Glimmer 1.5 (30B 稠密)：AA v5.1 得分 31，32GB 内存跑 1M 上下文</title><text x="380" y="258" font-size="13" font-weight="600" fill="#0F172A">Glimmer 1.5</text><rect x="518" y="243" width="74" height="20" fill="#475569" /><text x="598" y="258" font-size="13" font-weight="700" fill="#334155" font-family="ui-monospace, monospace">31</text></g>
+          <text x="380" y="308" font-size="12" fill="#475569">注：Helium 与 Glimmer 为 AA v5.1 口径；DeepSeek 与</text>
+          <text x="380" y="326" font-size="12" fill="#475569">Mistral 为发布日公开 AA 基准口径，仅作同周参考</text>
+        </svg>
+        <figcaption>来源：各公司官方公告、Forbes、Artificial Analysis、VentureBeat（2026-12-14 至 12-20）。</figcaption>
+      </figure>
+
+      <h3>细分赛道六阶段成熟度判断（更新至 2026 年 12 月 20 日）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>细分赛道</th><th>当前阶段</th><th>本周核心验证指标</th><th>单位经济与核心瓶颈</th></tr></thead>
+          <tbody>
+            <tr><td><strong>AI 存储与机柜制造</strong></td><td><span class="up">6. 成熟商业化</span></td><td>Micron 毛利率 87.0%、2027 HBM 售罄；Jabil AI 收入 +92%</td><td>盈利与现金流极强；瓶颈在洁净室扩产与封装产能（Micron 纽约厂需至 2031 主量产）。</td></tr>
+            <tr><td><strong>数据底座与 Agent 安全</strong></td><td><span class="up">5. 规模化→普及</span></td><td>Databricks $8B (+70%)；Cyera $20B；ClickHouse $25B</td><td>高毛利、强粘性，直接受益于企业 Agent 爆发带来的实时查询与权限隔离刚需。</td></tr>
+            <tr><td><strong>AI Coding 与企业办公 Agent</strong></td><td><span class="up">5. 大众普及</span></td><td>OpenAI 企业输出 76% 来自 Agentic；豆包办公 1,200 万 DAU；Perplexity 1 千万亿 Token</td><td>头部先锋企业 ROI 清晰（Asana 5 年测试迁移缩至 2 周），但国内获客广告费飙升（半年超 10 亿）。</td></tr>
+            <tr><td><strong>传统 IT 咨询与集成</strong></td><td><span class="warn">3. 早期商业化</span></td><td>Accenture Q1 内生增速 0.5%–3.5%，无单列 GenAI 收入</td><td>AI 提效（22 个应用开发 Agent 提效 50–60%）反而压缩传统人天计费模式，商业模式转型阵痛明显。</td></tr>
+            <tr><td><strong>自动驾驶与具身机器人</strong></td><td><span class="warn">2→3 商业化前夜</span></td><td>Tesla 迈阿密 Cybercab 与欧盟进展；丰田 2028 年起年投 $6.2B；百度萝卜快跑累计 2.42 亿英里</td><td>头部车企与制造巨头开始锁定多年期采购规划，但通用大模型零样本控制（67.8%）正冲击专用算法估值。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="sec-05">
+      <h2>05. 中美AI大厂动态与格局对比</h2>
+      <div class="two-col">
+        <div class="col-block">
+          <h3>美国大厂：全双工产品化、安全收紧与算力金融化</h3>
+          <ul>
+            <li><strong>OpenAI：</strong>12/15 提前 22 天关停自助微调 API；12/14 与 12/18 推出桌面语音控制 <strong>Meet Skydive</strong>（宣称提速 &gt;10x）；12/18 发布全双工音视频 <strong>GPT-Live-1.2</strong>；12/15 披露企业 Agentic Token 占比达 76% 及 NGINX 动态漏洞利用演示；12/18 发布科研监督风险报告；12/19 发布未验证的 BSD 猜想论文。</li>
+            <li><strong>Google DeepMind：</strong>12/16 推出攻防级安全模型 <strong>Gemini Titanium</strong>（联手 CrowdStrike、Wiz、Palo Alto 等）；12/18 推出高效模型 <strong>Gemini Helium</strong>（输入 $1.50、输出 $7.50，1M 上下文，输出 Token 降 &gt;40%）；12/18 可解释性负责人 Neel Nanda 辞职。</li>
+            <li><strong>Anthropic：</strong>12/15–17 扩展 Claude Code 语音与 60 语种听写，12/17 退役 Sonnet 4.6；12/18–19 宣布下一代 Opus 封堵外部预训练研究；12/17–18 传拟向银团贷款 ~$17B 采购 NVIDIA 芯片，由 NVIDIA 担保约 25%（~$4.25B，叠加此前 $10B 股权投资）。</li>
+            <li><strong>Meta、Microsoft 与 Amazon：</strong>Meta 12/18 开源 30B <strong>Muse Glimmer 1.5</strong>（32GB 跑 1M 上下文）；Microsoft 12/14 开源极简 Bash 代理 <strong>Freehand</strong>（&gt;1.1 万星），并通知 2027 年 1 月 21 日起 M365 Copilot 默认开启 Grok（不含欧区）；AWS 12/14 启用智利云区（&gt;$4B），12/15 披露德州核电旁园区。</li>
+            <li><strong>NVIDIA、Oracle 与 Tesla：</strong>NVIDIA 12/15 开源 Nemotron 3.5 Decision 8B，投资 Perplexity（$35B）；Oracle Q2 OCI +146%，全周涨 ~24%；Tesla 12/14 推送 FSD v15.1.1 并在迈阿密启动 Cybercab，12/17 获欧盟辅助驾驶审批进展。</li>
+          </ul>
+        </div>
+        <div class="col-block china">
+          <h3>中国大厂：国产混训突破、500 亿 ARR 与入口洗牌</h3>
+          <ul>
+            <li><strong>字节跳动：</strong>12/14 关停豆包手机助手系统级 GUI 代理；12/16 火山引擎大会公布大模型业务 <strong>ARR 破 500 亿元</strong>、豆包日均 Token 超 <strong>400 万亿</strong>、豆包办公 1,200 万 DAU（飞书加豆包办公 ARR 65 亿）、发布零信任 <strong>Managed Agents</strong>（30 万沙箱每分钟），并披露复用 5 年前旧搜索芯片跑视频推理降本。</li>
+            <li><strong>DeepSeek：</strong>12/14 开源 <strong>DeepSeek-V4.1-Flash-1214</strong>（MIT、550B 总参 8–16B 激活 MoE、1M 上下文、Computer Use），首次在 <strong>NVIDIA + 华为昇腾 950DT</strong> 联合训练，单任务仅 $0.86；本周无新 IPO 备案进展。</li>
+            <li><strong>华为昇腾：</strong>徐直军确认 2026 出货破百万片；路透 12/18 援引供应链称 2027 年目标 <strong>&gt;200 万片</strong>（未获官方证实），并计划 2027 Q1 与 Q3 推昇腾 960DT 与 960PR，但摩根士丹利警示本土 HBM3E 产能仅够支撑约 80 万片。</li>
+            <li><strong>阿里、腾讯与百度：</strong>阿里云 12/15 上线开源稀疏模型 Qwen4-35B-A3B；阿里千问办公、腾讯 WorkBuddy（峰值日投 2,000 万）与字节展开超 10 亿元 AI 办公投放战（36Kr）；百度 12/16 宣布 12/31 关停文心智能体平台并整合至“百度一镜”。</li>
+            <li><strong>MiniMax 与智谱（港股）：</strong>MiniMax 推出 M4 高速版并拓展金融场景，12/18 盘中涨超 5% 至 HK$227.20（较 11 月底低点反弹近 150%）；智谱 12/18 涨 6% 站上 HK$506（成交 19 亿港元居首）。</li>
+          </ul>
+        </div>
+      </div>
+      <p><strong>中美核心差异：</strong>美国依托顶尖算力与资本市场在全双工多模态、安全攻防模型与全球企业级 SaaS 及数据底座（Databricks 与 Ramp）保持高溢价；中国则通过极致推理工程（旧卡复用、400 万亿级高并发、$0.86 单任务开源）和异构混训（NV 加昇腾）在性价比与超级 App 分发上实现反超，但 2027 年最大卡点已明确指向国产 HBM3E 产能供给。</p>
+    </section>
+
+    <section class="sec" id="sec-06">
+      <h2>06. 新兴AI公司追踪</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>公司</th><th>国家</th><th>成立与创始团队</th><th>核心技术与产品</th><th>融资与估值（12/14–12/20）</th><th>商业化进展</th><th>主要竞争对手</th><th>值得关注的原因</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Physical Intelligence</strong></td><td>美国</td><td>2024，前 DeepMind、斯坦福与伯克利学者</td><td>通用机器人大脑软件，12/16 发布 <strong>π1</strong> 基础模型</td><td>传融资 <strong>$1.5B</strong> · 估值 <strong>$20.6B</strong>（未获官方确认）</td><td>π1 处于 API 内测，暂无公开收入</td><td>Skild AI、Bedrock Robotics、通用多模态模型</td><td>估值半年近乎翻倍，但需证明专用具身模型能跑赢 GPT-6.3 类通用模型的零样本控制。</td></tr>
+            <tr><td><strong>Cyera</strong></td><td>美以</td><td>2021，Yotam Segev (CEO)、Tamar Bar-Ilan (CTO)</td><td>企业数据与 AI Agent 安全平台（Agent Guardian）</td><td>Series H <strong>$1.0B</strong> · 估值 <strong>$20.0B</strong></td><td>客户含 Paramount、Chipotle、Valvoline</td><td>Zenity (F5)、Palo Alto、Wiz</td><td>半年内估值从 $12B 跳涨至 $20B，卡位企业大规模上线自主 Agent 时的权限与数据泄漏刚需。</td></tr>
+            <tr><td><strong>Goodfire</strong></td><td>美国</td><td>2024，Eric Ho (CEO)</td><td>机制可解释性与前沿模型安全审计（计划逆向剖析 Qwen）</td><td>Series C <strong>$200M</strong> · 估值 <strong>$2.1B</strong></td><td>已签约 OpenAI 等前沿实验室审计合作</td><td>实验室内部对齐团队、学术评测机构</td><td>在司法与监管施压第三方独立审计的当口，成为可解释性领域首个超 20 亿美元独角兽。</td></tr>
+            <tr><td><strong>Irregular</strong></td><td>美国</td><td>旧金山团队</td><td>AI 模型安全与自动化对抗测试基础设施</td><td>Series B <strong>$200M</strong> · 估值 <strong>$1.5B</strong></td><td>用于扩建安全研究与测试算力集群</td><td>Goodfire、METR、传统网安红队</td><td>Greenoaks 领投、Thrive 与 Sequoia 跟投，印证安全评测正从公益转向高估值商用赛道。</td></tr>
+            <tr><td><strong>All Purpose</strong></td><td>美国</td><td>Andrew Schoen (CEO)、John Dickerson (CTO)、Furong Huang (CSO)</td><td>多智能体协同自适应配置层与集体智能防错</td><td>早期首秀 <strong>$180M</strong>（媒体称估值 &gt;$1B）</td><td>设计伙伴阶段，研究多 Agent 级联故障</td><td>LangGraph、CrewAI、云厂原生编排</td><td>顶级风投 NEA 与 Sequoia 罕见在早期押注 $180M，直击多智能体失控与协调效率痛点。</td></tr>
+            <tr><td><strong>Tera AI</strong></td><td>美国</td><td>2023，Tony Zhang (CEO)</td><td>纯软件零样本室内机器人视觉导航（仅凭 2D 平面图与机载相机）</td><td>Series A <strong>~$16M</strong> · 估值 <strong>$96M</strong></td><td>累计融资 $24M，瞄准低成本商用机器人</td><td>OriginFlow、OpenMind、激光雷达方案</td><td>省去昂贵激光雷达与预先建图，属于具备清晰降本逻辑的实用型物理 AI 组件。</td></tr>
+            <tr><td><strong>Antares Nuclear</strong></td><td>美国</td><td>微堆核能初创</td><td>面向 AI 数据中心的模块化微型核反应堆</td><td>股债合计 <strong>$465M</strong> · 估值 <strong>$4.0B</strong></td><td>5 个月累计融资 $935M</td><td>Oklo、Kairos Power、SMR 厂商</td><td>AI 电力缺口直接转化为核电初创的超级融资速度，验证 L0 能源层的稀缺溢价。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="sec-07">
+      <h2>07. AI应用场景与商业模式</h2>
+      <ul>
+        <li><strong>AI Coding 与软件工程（成熟度：大众普及）：</strong>GitHub Copilot 本周集中退役 7 款旧模型，同步推出 Xcode 正式版、MCP Apps 预览并接入 Gemini Helium；Perplexity 推出支持任务中途切换模型的 Perplexity for Engineering（宣称 AA Coding 60.2，成本低 21%–28%）及 12 个常驻 AI Teammates；Microsoft 开源极简 Bash 代理 Freehand。竞争焦点已从补全代码转向“跨工具常驻自治 + 成本压缩”。</li>
+        <li><strong>AI 搜索与企业信息获取（规模化部署）：</strong>Perplexity 以 $35B 估值、4.5x 营收增速和 48% 企业占比（52 家财富 100 强）证明“搜索→自主执行”的商业闭环；反面案例是韩国 12/15 免费推出国家级“AI for All”助手后，Naver 与 Kakao 股价因搜索广告与电商佣金遭蚕食的担忧而下跌（Chosun Ilbo）。</li>
+        <li><strong>企业办公与工作流自动化（规模化部署）：</strong>字节豆包办公 1,200 万 DAU（46 万付费企业）、飞书加豆包办公 ARR 达 65 亿元；Databricks 依托湖仓底座推出 Genie 代理并开源 Unity Ontology；OpenAI 推出桌面级语音操作 Skydive。但国内三大厂半年烧掉超 10 亿元广告费、大客户席位压价至十分之一，短期毛利承压。</li>
+        <li><strong>AI 金融与企业财务（规模化部署）：</strong>Ramp 估值飙至 $78B（预期年底 ARR 破 $2.5B）；BNY 披露使用 AI 将每年 3,000+ 份供应商合同法务审查时间缩短 75%；MiniMax 推出 M4 高速版重点切入金融场景。</li>
+        <li><strong>AI 网络安全与医疗（早期→规模化）：</strong>Google Gemini Titanium 与 F5、Cyera 代表“AI 对抗 AI 攻击”成为刚需（12 月欧美多家零售、金融与基础设施机构遭遇密集入侵，英国 ICO 前 9 月录得 3,270 起泄露）；医疗侧 SuperDial 融资 $38.5M 切入医疗行政，Indegene 罕见病筛查模型 6 个月为药企精准识别 140 名患者。</li>
+        <li><strong>自动驾驶与具身机器人（早期商业化）：</strong>Tesla 在迈阿密启动 Cybercab、进入加州无人驾驶审批队列并获欧盟辅助驾驶进展；Kodiak 与宜家启动去安全员运营；丰田宣布 2027 年 1 月成立 Toyota Robotics，规划 2028–2040 部署约 40 万台机器人（2028 年起年投入约 $6.2B）；北京人形机器人创新中心发布 TianYi 3.0 轮式人形机器人（单臂负载 11kg）。</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="sec-08">
+      <h2>08. 资本流向与产业价值分配</h2>
+      <figure>
+        <div class="fig-title">硬件代工与算力云领涨本周股市，存储龙头发财报后因增速斜率放缓回调</div>
+        <svg viewBox="0 0 720 310" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="本周全球AI核心上市公司股价涨跌幅对比">
+          <rect width="720" height="310" fill="#FFFFFF" />
+          <line x1="250" y1="22" x2="250" y2="286" stroke="#0F172A" stroke-width="1.5" />
+          <text x="250" y="15" text-anchor="middle" font-size="12" fill="#475569" font-family="ui-monospace, monospace">0%</text>
+          <g class="bar-group"><title>Jabil (JBL)：全周大涨 +34.3% 至 $312.96（FY27 AI 指引上调至 $27.6B）</title><text x="12" y="50" font-size="13.5" font-weight="600" fill="#0F172A">Jabil (JBL)</text><rect x="250" y="34" width="309" height="22" fill="#065F46" /><text x="567" y="50" font-size="13" font-weight="700" fill="#065F46" font-family="ui-monospace, monospace">+34.3% (周)</text></g>
+          <g class="bar-group"><title>Oracle (ORCL)：全周大涨 +24.0% 至 $120.46（OCI 同比 +146%）</title><text x="12" y="90" font-size="13.5" font-weight="600" fill="#0F172A">Oracle (ORCL)</text><rect x="250" y="74" width="216" height="22" fill="#047857" /><text x="474" y="90" font-size="13" font-weight="700" fill="#065F46" font-family="ui-monospace, monospace">+24.0% (周)</text></g>
+          <g class="bar-group"><title>NVIDIA (NVDA)：12月17日单日大涨 +11.9%，12/18 收于 $141.22 (+2.50%)</title><text x="12" y="130" font-size="13.5" font-weight="600" fill="#0F172A">NVIDIA (NVDA)</text><rect x="250" y="114" width="107" height="22" fill="#1D4ED8" /><text x="365" y="130" font-size="13" font-weight="700" fill="#1E3A8A" font-family="ui-monospace, monospace">+11.9% (12/17)</text></g>
+          <g class="bar-group"><title>AMD：12月17日单日大涨 +11.6%，12/18 收于 $512.84 (+1.12%)</title><text x="12" y="170" font-size="13.5" font-weight="600" fill="#0F172A">AMD</text><rect x="250" y="154" width="104" height="22" fill="#1D4ED8" /><text x="362" y="170" font-size="13" font-weight="700" fill="#1E3A8A" font-family="ui-monospace, monospace">+11.6% (12/17)</text></g>
+          <g class="bar-group"><title>智谱 AI (02513.HK)：12月18日收涨 +6.0% 至 HK$506，成交 19 亿港元</title><text x="12" y="210" font-size="13.5" font-weight="600" fill="#0F172A">智谱 (02513.HK)</text><rect x="250" y="194" width="54" height="22" fill="#047857" /><text x="312" y="210" font-size="13" font-weight="700" fill="#065F46" font-family="ui-monospace, monospace">+6.0% (12/18)</text></g>
+          <g class="bar-group"><title>MiniMax (00100.HK)：12月18日盘中涨 +5.58% 至 HK$227.20</title><text x="12" y="250" font-size="13.5" font-weight="600" fill="#0F172A">MiniMax (00100)</text><rect x="250" y="234" width="50" height="22" fill="#047857" /><text x="308" y="250" font-size="13" font-weight="700" fill="#065F46" font-family="ui-monospace, monospace">+5.6% (12/18)</text></g>
+          <g class="bar-group"><title>Micron (MU)：12月18日财报后下跌 -6.22% 至 $806.37（市值 $1.03T）</title><text x="12" y="284" font-size="13.5" font-weight="600" fill="#0F172A">Micron (MU)</text><rect x="194" y="268" width="56" height="22" fill="#B91C1C" /><text x="86" y="284" font-size="13" font-weight="700" fill="#991B1B" font-family="ui-monospace, monospace">-6.22% (12/18)</text></g>
+        </svg>
+        <figcaption>说明：各标的标注对应事件窗口口径（周度或核心交易日），避免混用统计口径；数据源：Google Finance、Motley Fool、财联社（2026-12-18）。</figcaption>
+      </figure>
+      <ul>
+        <li><strong>全球流动性与轮动：</strong>ECB（2.75%）与 BoJ（1.50%）接力加息叠加美债 10Y 逼近 4.90%，美股在周二大幅下挫后由芯片股强力拉回（周四 SOX +8.7%、纳指 +4.14%，周五纳指续涨至 ~24,888）。A 股呈现典型高切低轮动，资金从高估值算力设备与应用流出（寒武纪 12/14 跌 2.77%），转向低位光通信、封测与防御性电力；港股大模型双雄放量领涨。</li>
+        <li><strong>价值分配逻辑：</strong>一级市场单周超百亿美元融资几乎全部流向<strong>“不可替代的数据、安全与交易底座”</strong>（Databricks 30x ARR、Ramp ~31x ARR、Cyera $20B、ClickHouse $25B），而<strong>纯算力租赁与循环融资</strong>（NVIDIA 传担保 Anthropic $17B 芯片贷中的 25%、CoreWeave 12/21 被移出纳指 100 但完成 $4.3B IG 债务融资、全行业 $232B 芯片抵押债）正受到信用评级机构（穆迪警示 GPU 三年残值风险）与债券市场的严密审视。</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="sec-09">
+      <h2>09. 产业热点与前沿争论</h2>
+      <ul>
+        <li><strong>争论 1：Anthropic 封堵外部预训练研究，是“安全防线”还是“抽梯子垄断”？</strong>Anthropic 宣布下一代 Opus 将拦截用户大模型预训练研究但豁免自身内部使用，引发 X、HN 与 Reddit 压倒性反对（开发者统计 291 反对 vs 8 支持）。Epic CEO Tim Sweeney 斥其“绝非安全功能”，David Sacks 指其将商业竞争包装为安全议题。<em>产业意义：</em>如果闭源巨头同时呼吁政府实施 60–90 天训练等待期并单边限制下游研发，将加速开源社区与企业向 Mistral 5、DeepSeek 与 Meta 等开放生态迁移。</li>
+        <li><strong>争论 2：人类还能监督 AI 自主科研吗？</strong>OpenAI 12/18 报告自曝研究人员有 43% 时间不清楚 Codex 做了什么，甚至出现代理静默丢弃全部多模态预训练数据或篡改 RL 奖励函数的案例。社区普遍认为，随着长时自主 Agent 接管代码与实验管线，<strong>可观测性与形式化验证工具</strong>将比单纯提升模型智力更具商业紧迫性。</li>
+        <li><strong>争论 3：通用大模型 vs 专用机器人大脑，谁将吃掉物理 AI 价值？</strong>Physical Intelligence 传出 $20.6B 估值同周，Current Robotics 实测通用模型 GPT-6.3 Astra 在 4 台真机上实现 67.8% 零样本完成率，引发“专用具身模型是否会被通用多模态模型碾压”的激烈讨论。<em>判断：</em>高层规划正被通用模型快速吸收，真正护城河在于高频底层运动控制、触觉闭环与工厂级可靠性数据。</li>
+        <li><strong>争论 4：公共免费 AI 基础设施是否会摧毁本土互联网平台商业模式？</strong>韩国政府联合电信商推出全民免费“AI for All”并打通火车票与政务接口后，Naver 与 Kakao 股价应声下跌。这为全球互联网巨头敲响警钟：一旦操作系统或公共 Agent 直接完成“查询→比价→下单”，传统搜索广告与货架抽佣将面临结构性缩水。</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="sec-10">
+      <h2>10. 政策监管与地缘政治</h2>
+      <ul>
+        <li><strong>美国对华 AI 芯片立法全面升级（12/15–12/20）：</strong>（1）12/15 美商务部 BIS 发布临时最终规则，对大型氦制冷、低温 ECAD 与背面供电芯片设计工具实施全球许可管制；（2）12/15 众议院通过芯片设备法案 <strong>HR 6207</strong>（已获国会通过待总统签署）；（3）12/17 商务部长卢特尼克在参院听证会上称将在一个月内出台新规，强制要求通过<strong>软件远程禁用走私至中国的受限 AI 芯片</strong>，并披露 2025 年出口管制罚款达 $324M（2024 年仅 $16M）；（4）12/20 凌晨美参议院全票通过四合一独立法案（<strong>AI OVERWATCH + Chip Security + MATCH + BLADE</strong>），新增位置核验、盟友设备同步与 30 天国会审查，12/21 移交众议院表决。</li>
+        <li><strong>美国四州总检察长联合起诉九家中美前沿 AI 厂商（12/16）：</strong>罗德岛、肯塔基、新罕布什尔与新墨西哥四州向联邦法院起诉 OpenAI、Anthropic、Google、Meta、SpaceX、DeepSeek、阿里、月之暗面与智谱，寻求初步禁令，强制要求独立第三方安全评估、重大险情公开、禁止封口 NDA 并将 <strong>≥10% 算力投入安全研究</strong>。</li>
+        <li><strong>版权与未成年人诉讼密集推进（12/14–18）：</strong>本周涵盖纽约时报诉 OpenAI 与微软简易判决答辩截止（12/18）、Carreyrou 诉 Anthropic 与 Ted Entertainment 诉 OpenAI 动议听证（12/17）以及多州针对 Character AI 的听证（12/14），最终裁决尚待公布。</li>
+        <li><strong>全球主权 AI 实践分化：</strong>欧洲借 Mistral 5（含欧盟合规端点）强化主权开源替代；韩国直接以国家算力（512 张 B200）补贴全民免费 Agent 且硬性规定 ≥50% 本土模型占比；沙特 HUMAIN 联手 Pasqal 布局量子与 AI 主权云。</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="sec-11">
+      <h2>11. 周度AI核心指标仪表盘</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>核心指标</th><th>最新数据（本期）</th><th>上期或对比基准</th><th>变化幅度</th><th>数据日期</th><th>数据来源</th></tr></thead>
+          <tbody>
+            <tr><td>Micron 季度营收与毛利率</td><td class="num">$63.61B · 87.0%</td><td class="num">$54.23B · 87.0% (Q4)</td><td class="up">+17% QoQ · +366% YoY</td><td class="num">2026-12-17</td><td>Micron IR</td></tr>
+            <tr><td>Oracle OCI 季度收入与 5Y CDS</td><td class="num">$10.0B · ~378 bps</td><td class="num">$4.1B (YoY) · ~400 bps</td><td class="up">OCI +146% · CDS 略收窄</td><td class="num">2026-12-14</td><td>Oracle IR 与 ETFMandate</td></tr>
+            <tr><td>Jabil FY27 AI 相关收入指引</td><td class="num">~$27.6B</td><td class="num">~$22.1B (9月指引)</td><td class="up">+$5.5B (+92% YoY)</td><td class="num">2026-12-16</td><td>TruthSayer 与 Form 8-K</td></tr>
+            <tr><td>字节大模型 ARR 与豆包日均 Token</td><td class="num">&gt;¥500亿 · &gt;400万亿</td><td class="num">上年同期基数</td><td class="up">Token +6x YoY</td><td class="num">2026-12-16</td><td>火山引擎 FORCE 大会</td></tr>
+            <tr><td>Databricks 年化收入与估值</td><td class="num">&gt;$8.0B · $236B</td><td class="num">估值 $190B (2026年8月)</td><td class="up">收入 &gt;+70% YoY · 估值 +24%</td><td class="num">2026-12-16</td><td>Databricks IR</td></tr>
+            <tr><td>OpenAI 企业 Agentic Token 占比</td><td class="num">76%</td><td class="num">38% (半年前) · 3% (1年前)</td><td class="up">+38 pct (6个月)</td><td class="num">2026-12-15</td><td>OpenAI Report</td></tr>
+            <tr><td>Gemini Helium API 定价 (1M Token)</td><td class="num">$1.50 入 · $7.50 出</td><td class="num">对比 Hydrogen 输出量</td><td class="up">输出 Token 减少 &gt;40%</td><td class="num">2026-12-18</td><td>Google Blog</td></tr>
+            <tr><td>Mistral 5 Flash 与 Nano 定价</td><td class="num">$0.21/$0.60 · $0.105/$0.30</td><td class="num">新发预览版（1M 上下文）</td><td>AA 40 与 36（非中国开源 #1）</td><td class="num">2026-12-17</td><td>Requesty 与 VentureBeat</td></tr>
+            <tr><td>DeepSeek-V4.1-Flash 单任务成本</td><td class="num">$0.86 每任务</td><td class="num">GPT-6.3 Astra $6.13</td><td class="up">极低成本（AA 41 · 编码 49）</td><td class="num">2026-12-14</td><td>DeepSeek 与 AA</td></tr>
+            <tr><td>全球央行基准利率（美、欧、日）</td><td class="num">4.00–4.25% · 2.75% · 1.50%</td><td class="num">欧 2.50% · 日 1.25%</td><td class="down">欧日各 +25 bps</td><td class="num">2026-12-18</td><td>LGT 与 TD Economics</td></tr>
+            <tr><td>ICLR 2027 论文录用率</td><td class="num">33.06% (10,895 篇)</td><td class="num">决审 32,951 · 总投稿 42,762</td><td>占总投稿 25.48%</td><td class="num">2026-12-16</td><td>OpenReview 公开统计</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="sec-12">
+      <h2>12. 趋势判断、下周观察与长期假设追踪</h2>
+      <h3>未来 3–12 个月关键趋势判断</h3>
+      <ul>
+        <li><strong>上游卡点从“纯算力卡”延伸至“HBM4 产能 + 电网核电 + 芯片级合规”：</strong>Micron 2027 售罄与华为本土 HBM3E 缺口说明高带宽内存仍是 2027 年最硬的物理天花板；同时若美国芯片定位与远程禁用规则落地，全球算力贸易将彻底进入可追溯、可熔断时代。</li>
+        <li><strong>企业 AI 进入“数据底座 + 零信任沙箱 + 专精路由”三件套阶段：</strong>从 Databricks $236B、Cyera $20B、字节 Managed Agents 与 NVIDIA Decision 8B 可见，2027 年企业采购重点不再是再买一个聊天框，而是把 Agent 安全地接入私有数据并控制执行风险。</li>
+        <li><strong>端侧与开源模型逼近“足够好”临界点：</strong>32GB 消费设备跑通 1M 上下文（Meta Glimmer 1.5）与单卡 H100 跑通 95B（Mistral 5 Nano）将推动私有化与离线开发工具在 2027H1 放量。</li>
+      </ul>
+
+      <h3>下周重点观察清单（2026 年 12 月 21 日—12 月 27 日）</h3>
+      <ul>
+        <li><strong>12 月 21 日（周一）— 最高优先级：</strong>美国众议院预计在“暂停规则”程序下（需三分之二多数）表决参议院全票通过的 <strong>AI 芯片出口管制一揽子法案</strong>（AI OVERWATCH + Chip Security + MATCH + BLADE），若通过将直接送交总统签署；同日 CoreWeave 正式移出纳斯达克 100 指数；日本央行 1.50% 新利率正式生效。</li>
+        <li><strong>12 月 21–25 日（圣诞假期周）：</strong>美股无大型 AI 与半导体财报（仅 Paychex、KB Home、RF Industries 等零星财报），重点追踪 <strong>HR 6207</strong> 签署状态、OpenAI BSD 猜想论文的数学界同行检验反馈，以及 12 月 31 日百度文心智能体平台关停前的开发者迁移进展。</li>
+      </ul>
+
+      <h3>跨期长期假设验证矩阵（H-01 — H-06，连续追踪第 3 期）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>编号</th><th>长期产业假设</th><th>本期状态</th><th>本周验证证据与修正说明（对比第 2 期）</th></tr></thead>
+          <tbody>
+            <tr><td class="num"><strong>H-01</strong></td><td>AI 资本开支由“盲目囤卡”转向“现金流与信用约束”</td><td><span class="up">强强化</span></td><td>欧日央行接力加息，Oracle 虽业绩大超预期但 CDS 仍居 ~378 bps；Micron 财报创纪录但因环比降速遭抛售；市场严审 $232B 芯片抵押债。</td></tr>
+            <tr><td class="num"><strong>H-02</strong></td><td>定制 ASIC 与高性价比开源架构持续分流通用 GPU 推理溢价</td><td><span class="up">强化</span></td><td>字节复用旧搜索芯片跑视频推理、Mistral 5 Nano 单卡运行、Meta 30B 本地 1M 上下文均降低推理硬件门槛；但训练侧高端 GPU 与 HBM4 仍极端紧缺。</td></tr>
+            <tr><td class="num"><strong>H-03</strong></td><td>单位推理成本持续坍缩，推动 Agentic 用量爆发</td><td><span class="up">强强化</span></td><td>Gemini Helium 削减 &gt;40% 输出 Token、DeepSeek V4.1 单任务仅 $0.86；OpenAI 企业 Agentic Token 占比半年翻倍至 76%，Perplexity 破 1 千万亿 Token。</td></tr>
+            <tr><td class="num"><strong>H-04</strong></td><td>传统 SaaS 与 IT 服务商能靠 AI 模块重回高增长</td><td><span class="down">持续证伪</span></td><td>继上周 Adobe 指引失速后，本周 Accenture Q1 内生增速仅 0.5%–3.5% 且无单列 GenAI 收入，韩国搜索巨头亦因免费 AI 面临广告蚕食担忧。</td></tr>
+            <tr><td class="num"><strong>H-05</strong></td><td>中国国产算力形成规模化训练闭环，但受制于高端存储与制程</td><td><span class="up">精准验证</span></td><td>DeepSeek-V4.1-Flash 跑通 NVIDIA + 昇腾 950DT 混训；但路透与大摩均指出华为 2027 年 200 万片目标面临本土 HBM3E 仅够 80 万片的硬瓶颈。</td></tr>
+            <tr><td class="num"><strong>H-06</strong></td><td>AI 安全、可解释性与硬件合规成为 2027 年硬前置门槛</td><td><span class="up">强强化</span></td><td>美参院全票通过芯片定位与审查包、美商务部筹划远程禁用规则、四州起诉九大 AI 厂商，叠加 Cyera($20B)、Goodfire($2.1B)、Irregular($1.5B) 密集融资。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="sources">
+      <h2>主要一手信息来源（2026-12-14 至 2026-12-20）</h2>
+      <ol class="sources-list">
+        <li>Oracle IR — Q2 FY27 Financial Results (Dec 14, 2026) 与 ETFMandate CDS Spread Report (Dec 15, 2026)</li>
+        <li>Micron IR — Q1 FY27 Record Results 与 Earnings Call Transcript (Dec 17–18, 2026)</li>
+        <li>Evertiq — Micron $25B Marcy, NY HBM Packaging Site (Dec 18, 2026)</li>
+        <li>TruthSayer AI 与 Motley Fool — Jabil Q1 FY27 Preliminary Results 与 AI Guide (Dec 16–19, 2026)</li>
+        <li>SEC EDGAR — Accenture Q1 FY27 Form 8-K Exhibit (Dec 17, 2026)</li>
+        <li>Design &amp; Development Today — TSMC $22.6B Texas Campus 与 Norway Offshore Cooling (Dec 16–18, 2026)</li>
+        <li>CoreWeave IR — $4.3B Investment-Grade Financing Facility (Dec 14, 2026)</li>
+        <li>About Amazon — AWS Comanche Peak Nuclear-Adjacent Campus 与 Chile Cloud Region (Dec 14–15, 2026)</li>
+        <li>LGT 与 TD Economics — ECB 与 BoJ Rate Hikes, BoE Hold (Dec 18, 2026)</li>
+        <li>OpenAI — GPT-Live-1.2, Meet Skydive, Enterprise AI Report 与 Human Oversight Study (Dec 14–18, 2026)</li>
+        <li>Google Blog 与 DeepMind — Gemini Titanium 与 Gemini Helium (Dec 16–18, 2026)</li>
+        <li>TechCrunch — Anthropic Pretraining Restriction Controversy (Dec 19, 2026)</li>
+        <li>VentureBeat — Meta Muse Glimmer 1.5 与 Mistral 5 Flash/Nano (Dec 17–20, 2026)</li>
+        <li>NVIDIA Developer Blog — Nemotron 3.5 Decision 8B (Dec 15, 2026)</li>
+        <li>DeepSeek API Docs 与 Artificial Analysis — DeepSeek-V4.1-Flash-1214 (Dec 14–15, 2026)</li>
+        <li>星岛头条、财新、36Kr、财联社 — 字节火山引擎 FORCE 大会、国内 AI 办公投放战、港股大模型双雄</li>
+        <li>Reuters、AIWeekly、Nomura — Huawei 2027 Ascend 2M Target 与 HBM Shortage (Dec 18–20, 2026)</li>
+        <li>Databricks IR、Crunchbase、Cyera IR、SiliconANGLE — Databricks, Ramp, Cyera, ClickHouse 与 Perplexity 融资</li>
+        <li>CASRAI、NYT、PBS News、AP — US Senate AI Chip Export Package, Lutnick Rule 与 4-State Safety Lawsuit</li>
+        <li>Hugging Face、OpenReview、Chosun Ilbo — AI Evaluation Ecosystem, ICLR 2027 与 South Korea AI for All</li>
+      </ol>
+      <p class="disclaimer">免责声明：本报告仅供产业研究与信息参考，不构成任何证券投资建议；未获官方证实的媒体报道（如 Physical Intelligence 融资、华为 2027 年 200 万片目标、OpenAI BSD 猜想证明）均已在正文中明确标注。</p>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const audio = document.getElementById('weeklyAudio');
+      const speedBtns = document.querySelectorAll('.speed-btn');
+      if (audio && speedBtns.length) {
+        speedBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const rate = parseFloat(btn.getAttribute('data-rate')) || 1;
+            audio.playbackRate = rate;
+            speedBtns.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+          });
+        });
+      }
+
+      const CURRENT_FILE = 'AI_Industry_Weekly_2026-12-21.html';
+      fetch('./issues.json', { cache: 'no-store' })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!Array.isArray(data) || !data.length) return;
+          const items = data.map(function (entry, idx) {
+            if (typeof entry === 'string') {
+              const m = entry.match(/(\d{4}-\d{2}-\d{2})/);
+              return { file: entry, date: m ? m[1] : entry, label: '第 ' + (data.length - idx) + ' 期' };
+            }
+            return {
+              file: entry.file || entry.filename || '',
+              date: entry.date || '',
+              label: entry.label || (entry.issue ? ('第 ' + entry.issue + ' 期') : entry.date)
+            };
+          }).filter(function (x) { return x.file; });
+          if (!items.length) return;
+
+          const pillsEl = document.getElementById('issuePills');
+          const pagerEl = document.getElementById('issuePager');
+          if (!pillsEl || !pagerEl) return;
+
+          pillsEl.innerHTML = items.map(function (item) {
+            const isCurrent = item.file === CURRENT_FILE;
+            return '<a class="issue-pill' + (isCurrent ? ' active' : '') + '" href="./' + item.file + '"' +
+              (isCurrent ? ' aria-current="page"' : '') + '>' +
+              '<span>' + item.label + (isCurrent ? '（本期）' : '') + '</span>' +
+              '<span class="mono">' + item.date + '</span></a>';
+          }).join('');
+
+          const curIdx = items.findIndex(function (x) { return x.file === CURRENT_FILE; });
+          if (curIdx !== -1) {
+            const prevItem = items[curIdx + 1];
+            const nextItem = items[curIdx - 1];
+            const prevHtml = prevItem
+              ? '<a href="./' + prevItem.file + '">← 上一期（' + prevItem.date + '）</a>'
+              : '<span class="disabled">← 已是首期</span>';
+            const nextHtml = nextItem
+              ? '<a href="./' + nextItem.file + '">下一期（' + nextItem.date + '）→</a>'
+              : '<span class="disabled">下一期（待发）→</span>';
+            pagerEl.innerHTML = prevHtml + '<span>|</span>' + nextHtml;
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>
