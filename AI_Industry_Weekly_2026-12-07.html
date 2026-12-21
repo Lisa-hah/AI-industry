@@ -420,9 +420,70 @@ svg.chart .bar-grp:hover { opacity: 1; }
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table { min-width: 680px; }
 }
+
+    /* Issue Switcher */
+    .issue-nav {
+      margin: 0;
+      padding: 11px clamp(20px, 6vw, 88px);
+      background: var(--band);
+      border-bottom: 1px solid var(--hair);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .issue-nav-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .issue-nav-label { font-weight: 700; color: var(--ink); margin-right: 4px; }
+    .issue-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .issue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border: 1px solid var(--hair);
+      background: var(--paper);
+      color: var(--ink2);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .issue-pill:hover { border-color: var(--accent-text); color: var(--accent-text); text-decoration: none; }
+    .issue-pill.active { background: var(--accent-text); border-color: var(--accent-text); color: #FFFFFF; font-weight: 600; }
+    .issue-pager { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+    .issue-pager a { color: var(--accent-text); text-decoration: none; font-weight: 500; }
+    .issue-pager a:hover { color: var(--accent); }
+    .issue-pager .disabled { color: var(--hair); }
+
 </style>
 </head>
 <body>
+  <nav class="issue-nav" aria-label="周报期数切换栏">
+    <div class="issue-nav-left">
+      <span class="issue-nav-label">期数切换</span>
+      <div class="issue-pills">
+        <a class="issue-pill active" href="./AI_Industry_Weekly_2026-12-07.html" aria-current="page">
+          <span>第 1 期（本期·首期基准）</span>
+          <span>2026-12-07</span>
+        </a>
+        <a class="issue-pill" href="./AI_Industry_Weekly_2026-12-14.html">
+          <span>第 2 期</span>
+          <span>2026-12-14</span>
+        </a>
+        <a class="issue-pill" href="./AI_Industry_Weekly_2026-12-21.html">
+          <span>第 3 期（最新）</span>
+          <span>2026-12-21</span>
+        </a>
+      </div>
+    </div>
+    <div class="issue-pager">
+      <span class="disabled">← 上一期（无）</span>
+      <span>|</span>
+      <a href="./AI_Industry_Weekly_2026-12-14.html">下一期（2026-12-14） →</a>
+    </div>
+  </nav>
+
 <div class="page">
 
   <header class="report-header">
